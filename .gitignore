@@ -24,3 +24,7 @@ DerivedDataCache/
 # Built plugin output
 Plugins/**/Binaries/
 Plugins/**/Intermediate/
+
+# Python
+__pycache__/
+*.pyc
