@@ -27,6 +27,18 @@ eal = unreal.EditorAssetLibrary
 mel = unreal.MaterialEditingLibrary
 asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
 
+
+def _in_play_mode():
+    if hasattr(les, "is_in_play_in_editor"):
+        return les.is_in_play_in_editor()
+    ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    return ues.get_game_world() is not None
+
+
+if _in_play_mode():
+    # Editor scripting cannot load levels or spawn actors while Play (PIE) is running.
+    raise RuntimeError("[build_range] Stop Play first (Esc or the Stop button), then run this script again.")
+
 CUBE = eal.load_asset("/Engine/BasicShapes/Cube")          # 100 uu, centred pivot
 PLANE = eal.load_asset("/Engine/BasicShapes/Plane")        # 100x100 uu
 CYLINDER = eal.load_asset("/Engine/BasicShapes/Cylinder")  # 100 uu tall, centred pivot
@@ -73,6 +85,8 @@ def tag(actor, label, folder):
 def mesh(asset, label, folder, loc, scale, mat, rot=(0.0, 0.0, 0.0)):
     """Spawn a static mesh actor. loc in cm, scale in BasicShape units (1.0 = 1 m), rot = (pitch, yaw, roll)."""
     a = eas.spawn_actor_from_object(asset, unreal.Vector(*loc), unreal.Rotator(roll=rot[2], pitch=rot[0], yaw=rot[1]))
+    if a is None:
+        raise RuntimeError(f"[build_range] could not spawn {label}: check the Output Log for the reason above")
     a.set_actor_scale3d(unreal.Vector(*scale))
     a.static_mesh_component.set_material(0, mat)
     return tag(a, label, folder)
