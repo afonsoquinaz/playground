@@ -1,0 +1,7 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: system-ui, sans-serif; }
+#game { display: block; width: 100vw; height: 100vh; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); color: #eee; cursor: pointer; }
+#overlay.hidden { display: none; }
+#overlay h1 { letter-spacing: .4em; font-weight: 300; margin: 0 0 .5em; }
+#overlay p { text-align: center; opacity: .7; }
