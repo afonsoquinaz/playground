@@ -128,15 +128,16 @@ tag(eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(0, 0, 100), unr
     "PlayerStart", "Range")
 
 # Vault block: 1.2 m deep (X), 2.5 m long (Y), 1.0 m tall.
-BLOCK_LOC = (450.0, 250.0, 50.0)
 BLOCK_SCALE = (1.2, 2.5, 1.0)
 block_cls = find_traversable_block_class()
 if block_cls:
-    blk = eas.spawn_actor_from_class(block_cls, unreal.Vector(*BLOCK_LOC), unreal.Rotator(0, 0, 0))
+    # GASP level blocks have their pivot on the bottom face, so they sit at z = 0.
+    blk = eas.spawn_actor_from_class(block_cls, unreal.Vector(450.0, 250.0, 0.0), unreal.Rotator(0, 0, 0))
     blk.set_actor_scale3d(unreal.Vector(*BLOCK_SCALE))
     tag(blk, "VaultBlock", "Range")
 else:
-    mesh(CUBE, "VaultBlock", "Range", BLOCK_LOC, BLOCK_SCALE, M_BLOCK)
+    # Engine cube: centred pivot, so lift it by half its height.
+    mesh(CUBE, "VaultBlock", "Range", (450.0, 250.0, 50.0), BLOCK_SCALE, M_BLOCK)
 
 
 def paper_target(dist_m, y_cm):
@@ -191,8 +192,26 @@ fog_c = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
 fog_c.set_editor_property("fog_density", 0.02)
 fog_c.set_editor_property("fog_height_falloff", 0.2)
 fog_c.set_editor_property("start_distance", 3000.0)
-fog_c.set_editor_property("volumetric_fog", False)  # too heavy for the M1
+fog_c.set_editor_property("enable_volumetric_fog", False)  # too heavy for the M1
 tag(fog, "HeightFog", "Lighting")
+
+# ---------------------------------------------------------------- game mode
+# Use the GASP sandbox game mode so Play spawns the motion-matched character here too.
+def find_blueprint_class(asset_name):
+    ar = unreal.AssetRegistryHelpers.get_asset_registry()
+    for data in ar.get_assets_by_path("/Game", recursive=True):
+        if str(data.asset_name) == asset_name and str(data.asset_class_path.asset_name) == "Blueprint":
+            return eal.load_blueprint_class(str(data.package_name))
+    return None
+
+
+gm_cls = find_blueprint_class("GM_Sandbox")
+if gm_cls:
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    world.get_world_settings().set_editor_property("default_game_mode", gm_cls)
+    unreal.log("[build_range] game mode override: GM_Sandbox")
+else:
+    unreal.log_warning("[build_range] GM_Sandbox not found: Play will use the project default game mode")
 
 les.save_current_level()
 unreal.log(f"[build_range] {LEVEL_PATH} built and saved")
