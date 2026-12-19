@@ -3,3 +3,24 @@ dist
 shots/*.png
 !shots/showcase/*.png
 .DS_Store
+
+# --- Unreal Engine 5 ---
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.xcworkspace
+*.pdb
+*.dll
+*.exe
+# Built plugin output
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
