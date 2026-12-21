@@ -36,6 +36,18 @@ animations + vault a box" from day one; we customise instead of building from sc
 5. **Polish:** camera spring-arm lag, aim offsets, footstep notifies per physical material, HUD
    (crosshair, ammo), screenshots of each milestone to `docs/shots/`.
 
+## Workflow on the Mac (M1, UE 5.6, Blueprint-only)
+- `./tools/pg.sh open`: pull, open the editor on `L_Range` (rebuilt by `unreal_scripts/build_range.py`), play.
+- `./tools/pg.sh test`: pull, build, then `unreal_scripts/auto_test.py` plays by itself through
+  Enhanced Input injection (run, sprint, jump, crouch, vault, mantle), takes screenshots, measures
+  frame times and input response, sweeps M1 render settings, quits, and pushes
+  `docs/shots/latest/` (JPEGs + `report.md` + `log.txt`) for review.
+- Real-texture materials come from Poly Haven (CC0), downloaded on demand by
+  `unreal_scripts/pg_materials.py` into `third_party/` (git-ignored) and rebuilt only when that
+  file changes. The Game Animation Sample content stays local (git-ignored).
+- C++: Xcode 27 is outside UE 5.6's supported range, so v1 stays Blueprint + editor Python until
+  the toolchain is sorted out.
+
 ## Notes
 - The browser prototype (Three.js) in this repo was stopped early. It is kept for reference
   only.

@@ -12,10 +12,23 @@ Layout (player spawns at the origin looking down +X):
   - late-morning sun, sky atmosphere, real-time sky light, height fog for horizon haze
   - low distant "mountain" silhouettes that the fog turns into haze
 
-Materials are flat blockout materials. Megascans/Fab concrete replaces them later.
+Materials: real CC0 scans from Poly Haven via pg_materials.py (downloaded on first run). If
+that fails (no network) the flat blockout materials are used instead.
 """
 
+import importlib
+import os
+import sys
+
 import unreal
+
+_here = os.path.dirname(os.path.abspath(__file__))
+if _here not in sys.path:
+    sys.path.insert(0, _here)
+import pg_common  # noqa: E402
+import pg_materials  # noqa: E402
+importlib.reload(pg_common)
+importlib.reload(pg_materials)
 
 LEVEL_PATH = "/Game/Playground/Maps/L_Range"
 MAT_DIR = "/Game/Playground/Materials/Blockout"
@@ -73,12 +86,21 @@ M_PAPER = blockout_material("M_Paper_Target", (0.80, 0.78, 0.72), 0.90)
 M_STEEL = blockout_material("M_Steel_Plate", (0.18, 0.18, 0.18), 0.45, metallic=1.0)
 M_MOUNTAIN = blockout_material("M_Mountain", (0.20, 0.22, 0.24), 0.95)
 
+# Real-texture materials replace the blockout ones where they could be built.
+_real = pg_materials.build_all()
+M_GROUND = _real["ground"] or M_GROUND
+M_BLOCK = _real["block"] or M_BLOCK
+M_WOOD = _real["wood"] or M_WOOD
+M_PAPER = _real["paper"] or M_PAPER
+M_STEEL = _real["steel"] or M_STEEL
+
 
 # ---------------------------------------------------------------- helpers
 def tag(actor, label, folder):
     actor.set_actor_label(label)
     actor.set_folder_path(folder)
-    actor.set_editor_property("tags", [unreal.Name(TAG)])
+    # PG_<label> lets the automated test find actors again inside the Play world.
+    actor.set_editor_property("tags", [unreal.Name(TAG), unreal.Name(f"PG_{label}")])
     return actor
 
 
@@ -127,17 +149,70 @@ mesh(PLANE, "Ground_Concrete", "Range", (0, 0, 0), (20000.0, 20000.0, 1.0), M_GR
 tag(eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(0, 0, 100), unreal.Rotator(0, 0, 0)),
     "PlayerStart", "Range")
 
-# Vault block: 1.2 m deep (X), 2.5 m long (Y), 1.0 m tall.
-BLOCK_SCALE = (1.2, 2.5, 1.0)
+def find_static_mesh(asset_name):
+    ar = unreal.AssetRegistryHelpers.get_asset_registry()
+    for data in ar.get_assets_by_path("/Game", recursive=True):
+        if str(data.asset_name) == asset_name and str(data.asset_class_path.asset_name) == "StaticMesh":
+            return eal.load_asset(str(data.package_name))
+    return None
+
+
+# Bevelled cube from the template LevelPrototyping pack when present (real cast blocks have
+# chamfered edges), else the sharp engine cube.
+CHAMFER = find_static_mesh("SM_ChamferCube") or CUBE
+
+
+def skin_traversable(blk, label):
+    """GASP traversal needs its LevelBlock (collision + ledge splines) but it renders a grid.
+    Hide its meshes and lay a concrete mesh of exactly the same bounds over it."""
+    comps = list(blk.get_components_by_class(unreal.StaticMeshComponent))
+    if not comps:
+        pg_common.warn(f"{label}: the traversable blueprint has no static mesh, leaving it as is")
+        return
+    # Measure the largest mesh (the block itself), not helper components such as ledge splines.
+    biggest = None
+    for comp in comps:
+        origin, extent, _radius = unreal.SystemLibrary.get_component_bounds(comp)
+        if biggest is None or extent.x * extent.y * extent.z > biggest[1].x * biggest[1].y * biggest[1].z:
+            biggest = (origin, extent)
+        comp.set_editor_property("visible", False)
+        comp.set_editor_property("cast_shadow", False)
+    blk.set_actor_hidden_in_game(True)
+    origin, extent = biggest
+    mb = CHAMFER.get_bounds()
+    m_origin, m_extent = mb.origin, mb.box_extent
+    k = 1.002  # a hair larger so the hidden grid mesh never z-fights in the editor
+    scale = unreal.Vector(k * extent.x / m_extent.x, k * extent.y / m_extent.y, k * extent.z / m_extent.z)
+    loc = unreal.Vector(origin.x - m_origin.x * scale.x, origin.y - m_origin.y * scale.y,
+                        origin.z - m_origin.z * scale.z)
+    a = eas.spawn_actor_from_object(CHAMFER, loc, unreal.Rotator(0, 0, 0))
+    a.set_actor_scale3d(scale)
+    smc = a.static_mesh_component
+    smc.set_material(0, M_BLOCK)
+    smc.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)  # the hidden LevelBlock collides
+    tag(a, f"{label}_Skin", "Range")
+    pg_common.log(f"{label}: bounds centre {origin}, half size {extent}")
+
+
+def traversable(label, loc_cm, size_m):
+    """A concrete obstacle GASP can vault/mantle. size_m = (depth X, length Y, height Z) in metres."""
+    if block_cls:
+        # GASP level blocks are 1 m cubes with their pivot on the bottom face, so they sit at z = 0.
+        blk = eas.spawn_actor_from_class(block_cls, unreal.Vector(loc_cm[0], loc_cm[1], 0.0), unreal.Rotator(0, 0, 0))
+        blk.set_actor_scale3d(unreal.Vector(*size_m))
+        tag(blk, label, "Range")
+        skin_traversable(blk, label)
+    else:
+        # Engine cube: centred pivot, so lift it by half its height.
+        mesh(CUBE, label, "Range", (loc_cm[0], loc_cm[1], size_m[2] * 50.0), size_m, M_BLOCK)
+
+
 block_cls = find_traversable_block_class()
-if block_cls:
-    # GASP level blocks have their pivot on the bottom face, so they sit at z = 0.
-    blk = eas.spawn_actor_from_class(block_cls, unreal.Vector(450.0, 250.0, 0.0), unreal.Rotator(0, 0, 0))
-    blk.set_actor_scale3d(unreal.Vector(*BLOCK_SCALE))
-    tag(blk, "VaultBlock", "Range")
-else:
-    # Engine cube: centred pivot, so lift it by half its height.
-    mesh(CUBE, "VaultBlock", "Range", (450.0, 250.0, 50.0), BLOCK_SCALE, M_BLOCK)
+# The reference block: 1.2 m deep, 2.5 m long, 1.0 m tall, ahead-right of spawn. Too deep to
+# vault over, so GASP mantles onto it.
+traversable("VaultBlock", (450.0, 250.0), (1.2, 2.5, 1.0))
+# A thin low wall to the left, shallow enough for GASP to vault clean over it.
+traversable("VaultWall", (350.0, -450.0), (0.35, 3.0, 0.9))
 
 
 def paper_target(dist_m, y_cm):

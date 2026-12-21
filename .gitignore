@@ -28,3 +28,12 @@ Plugins/**/Intermediate/
 # Python
 __pycache__/
 *.pyc
+
+# Downloaded CC0 source textures (fetched on demand by unreal_scripts/pg_materials.py)
+third_party/
+
+# Unreal project inside the repo: only our own content, config and the .uproject are tracked.
+# The Game Animation Sample content (~5 GB) stays local.
+PlaygroundUE/Content/*
+!PlaygroundUE/Content/Playground/
+PlaygroundUE/Platforms/

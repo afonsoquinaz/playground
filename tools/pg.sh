@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# Playground — one command for the Mac.
+#
+#   ./tools/pg.sh open   pull the latest scripts, open the editor on L_Range (rebuilt) and play yourself
+#   ./tools/pg.sh test   pull, build, auto-play test with screenshots + measurements, quit the editor,
+#                        then commit docs/shots/latest/ and push so Claude can read the results
+#
+# Override the engine path with UE_EDITOR=... if Unreal is installed elsewhere.
+set -uo pipefail
+
+MODE="${1:-open}"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+PROJECT_DIR="$REPO/PlaygroundUE"
+PROJECT="$PROJECT_DIR/PlaygroundUE.uproject"
+UE="${UE_EDITOR:-/Users/Shared/Epic Games/UE_5.6/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor}"
+TEST_OUT="$PROJECT_DIR/Saved/pg_test"
+RESULTS="$REPO/docs/shots/latest"
+LIMIT_MIN="${PG_TIME_LIMIT_MIN:-40}"
+
+say() { printf '\n\033[1m[pg] %s\033[0m\n' "$*"; }
+die() { printf '\n\033[31m[pg] %s\033[0m\n' "$*"; exit 1; }
+
+[ -f "$PROJECT" ] || die "project not found: $PROJECT"
+[ -x "$UE" ] || die "Unreal Editor not found: $UE (set UE_EDITOR=...)"
+if pgrep -f "UnrealEditor.*PlaygroundUE.uproject" >/dev/null; then
+  die "the editor is already open with this project: close it first (Cmd+Q), then run this again"
+fi
+
+cd "$REPO" || exit 1
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+say "updating scripts (git pull on $BRANCH)"
+git pull --rebase --autostash || say "git pull failed: continuing with the local scripts"
+
+MAP_ARG=()
+[ -f "$PROJECT_DIR/Content/Playground/Maps/L_Range.umap" ] && MAP_ARG=(/Game/Playground/Maps/L_Range)
+
+case "$MODE" in
+  open)
+    say "opening the editor on L_Range (first time with the new materials: a few minutes of shader compiling)"
+    nohup "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/build_range.py" \
+      >/dev/null 2>&1 &
+    say "editor started. Press Play when it is ready. WASD move, Shift sprint, Space jump (near the wall or block: vault or climb)."
+    ;;
+
+  test)
+    rm -rf "$TEST_OUT"
+    say "running the automated test: hands off the Mac until it finishes (about 5-10 min; first run longer)"
+    "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/auto_test.py" \
+      >/dev/null 2>&1 &
+    PID=$!
+    START=$(date +%s)
+    while kill -0 "$PID" 2>/dev/null; do
+      sleep 5
+      if [ -f "$TEST_OUT/DONE" ] && [ $(( $(date +%s) - $(stat -f %m "$TEST_OUT/DONE") )) -gt 90 ]; then
+        say "test finished but the editor did not quit: closing it"; kill "$PID" 2>/dev/null; sleep 5
+      fi
+      if [ $(( $(date +%s) - START )) -gt $(( LIMIT_MIN * 60 )) ]; then
+        say "time limit (${LIMIT_MIN} min) reached: closing the editor"; kill "$PID" 2>/dev/null; sleep 5
+      fi
+    done
+    say "editor closed after $(( ($(date +%s) - START) / 60 )) min"
+
+    rm -rf "$RESULTS" && mkdir -p "$RESULTS"
+    # Screenshots as JPEG (small, no Git LFS needed), longest side 1600 px.
+    for f in "$TEST_OUT"/shots/*.png; do
+      [ -f "$f" ] || continue
+      sips -s format jpeg -s formatOptions 85 -Z 1600 "$f" --out "$RESULTS/$(basename "${f%.png}").jpg" >/dev/null
+    done
+    cp "$TEST_OUT"/report.md "$TEST_OUT"/report.json "$RESULTS"/ 2>/dev/null || echo "no report produced" > "$RESULTS/report.md"
+    LOG="$PROJECT_DIR/Saved/Logs/PlaygroundUE.log"
+    if [ -f "$LOG" ]; then
+      { grep -E "\[pg\]|\[build_range\]|Error|Python|Traceback|Warning: .*(Material|Texture|Shader)" "$LOG" | tail -n 600; } > "$RESULTS/log.txt"
+    fi
+    say "results in docs/shots/latest:"; ls "$RESULTS"
+
+    git add "$RESULTS"
+    if git diff --cached --quiet; then
+      say "nothing new to commit"
+    else
+      git commit -q -m "Auto test results $(date '+%Y-%m-%d %H:%M')" \
+        || die "git commit failed (first time? run: git config --global user.name \"Your Name\" and user.email)"
+      say "committed"
+      git pull --rebase --autostash -q || true
+      if git push -q origin "HEAD:$BRANCH"; then
+        say "pushed: tell Claude the test is done"
+      else
+        say "push failed (GitHub login?). Run: gh auth login   — then: git push"
+      fi
+    fi
+    ;;
+
+  *)
+    die "usage: ./tools/pg.sh open | test"
+    ;;
+esac
