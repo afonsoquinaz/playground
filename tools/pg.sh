@@ -44,8 +44,10 @@ MAP_ARG=()
 case "$MODE" in
   open)
     say "opening the editor on L_Range (first time with the new materials: a few minutes of shader compiling)"
-    nohup "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/build_range.py" \
-      >/dev/null 2>&1 &
+    # the startup hook (unreal_scripts/startup/init_unreal.py) runs build_range.py once the editor is idle;
+    # -ExecutePythonScript is not used: it quits the editor as soon as the script returns
+    UE_PYTHONPATH="$REPO/unreal_scripts/startup" PG_RUN_SCRIPT="$REPO/unreal_scripts/build_range.py" PG_START_DELAY=10 \
+      nohup "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} >/dev/null 2>&1 &
     say "editor started. Press Play when it is ready. WASD move, Shift sprint, Space jump (near the wall or block: vault or climb)."
     ;;
 
@@ -54,8 +56,8 @@ case "$MODE" in
     RUN_LOG="$PROJECT_DIR/Saved/pg_editor_output.txt"
     mkdir -p "$PROJECT_DIR/Saved"
     say "running the automated test: hands off the Mac until it finishes (about 5-10 min; first run longer)"
-    "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/auto_test.py" \
-      -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
+    UE_PYTHONPATH="$REPO/unreal_scripts/startup" PG_RUN_SCRIPT="$REPO/unreal_scripts/auto_test.py" \
+      "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
     PID=$!
     START=$(date +%s)
     say "editor pid $PID — progress: tail -f PlaygroundUE/Saved/pg_test/progress.txt"
@@ -63,6 +65,10 @@ case "$MODE" in
       sleep 5
       if [ -f "$TEST_OUT/DONE" ] && [ $(( $(date +%s) - $(stat -f %m "$TEST_OUT/DONE") )) -gt 90 ]; then
         say "test finished but the editor did not quit: closing it"; kill "$PID" 2>/dev/null; sleep 5
+      fi
+      if [ ! -f "$TEST_OUT/progress.txt" ] && [ $(( $(date +%s) - START )) -gt 600 ]; then
+        say "auto_test.py never started (startup hook did not run after 10 min): closing the editor"
+        kill "$PID" 2>/dev/null; sleep 5
       fi
       if [ $(( $(date +%s) - START )) -gt $(( LIMIT_MIN * 60 )) ]; then
         say "time limit (${LIMIT_MIN} min) reached: closing the editor"; kill "$PID" 2>/dev/null; sleep 5

@@ -1,6 +1,6 @@
 """
 Automated build + play test for L_Range. Started by `tools/pg.sh test`, which launches the editor
-with -ExecutePythonScript=<this file>, then collects the results and pushes them to git.
+with a startup hook (unreal_scripts/startup/init_unreal.py) that runs this file, then collects the results and pushes them to git.
 
 What it does, without anyone touching the keyboard:
   1. runs build_range.py (level, materials, lighting) and waits for shaders to finish
@@ -750,7 +750,7 @@ def start():
 
 _perf_throttle_before = True
 
-# -ExecutePythonScript runs while the editor is still starting up (startup map loading, asset
+# The startup hook may run this while the editor is still settling (startup map loading, asset
 # registry scanning). Building/saving a level at that moment can take the editor down, so wait
 # for a few seconds of normal ticking with the asset registry idle before starting.
 BOOT_MIN_S = float(os.environ.get("PG_BOOT_WAIT", "15"))
