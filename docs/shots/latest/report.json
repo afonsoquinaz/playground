@@ -1,78 +1,1233 @@
 {
  "engine": "5.6.0-43139311+++UE5+Release-5.6",
- "started": "2026-12-21 16:51:24",
+ "started": "2026-12-21 16:57:17",
  "steps": [
   [
    0.0,
    "auto_test.py loaded, waiting for the editor to finish starting"
   ],
   [
-   15.21,
+   15.04,
    "editor ready after 15 s"
   ],
   [
-   15.21,
+   15.04,
    "auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)"
   ],
   [
-   15.21,
+   15.04,
    "build L_Range"
   ],
   [
-   26.68,
+   15.75,
    "build done"
   ],
   [
-   26.68,
+   15.75,
    "waiting for shader compilation and streaming"
   ],
   [
-   27.49,
+   16.55,
    "shaders ready"
   ],
   [
-   27.5,
+   16.56,
    "warm-up 20 s"
   ],
   [
-   47.5,
+   36.61,
    "editor screenshots"
   ],
   [
-   66.51,
-   "ERROR screenshot editor_reference_framing produced no file"
-  ],
-  [
-   85.5,
-   "ERROR screenshot editor_block_close produced no file"
-  ],
-  [
-   104.17,
-   "ERROR screenshot editor_targets produced no file"
-  ],
-  [
-   120.93,
+   54.0,
    "start Play"
   ],
   [
-   211.02,
-   "ERROR Play started but no player character spawned (check the game mode)"
+   54.38,
+   "input mode: enhanced_input:object_iterator"
+  ],
+  [
+   65.58,
+   "move calibration dx=267 dy=0 -> axis (1, 0, 1.0)"
+  ],
+  [
+   67.14,
+   "run start/stop response"
+  ],
+  [
+   73.74,
+   "run screenshot"
+  ],
+  [
+   77.53,
+   "sprint"
+  ],
+  [
+   86.1,
+   "jump in place"
+  ],
+  [
+   94.6,
+   "crouch"
+  ],
+  [
+   100.43,
+   "traversal vault_wall: face x=350 far x=385 top z=90"
+  ],
+  [
+   107.25,
+   "traversal vault_wall: went over (vault/hurdle)"
+  ],
+  [
+   115.4,
+   "traversal mantle_block: face x=450 far x=570 top z=100"
+  ],
+  [
+   122.31,
+   "traversal mantle_block: went over (vault/hurdle)"
+  ],
+  [
+   130.41,
+   "render settings sweep"
+  ],
+  [
+   140.93,
+   "perf as_is: 17.3 fps"
+  ],
+  [
+   148.12,
+   "perf vsm_off: 17.4 fps"
+  ],
+  [
+   155.36,
+   "perf vsm_off_scal_high: 18.5 fps"
+  ],
+  [
+   162.46,
+   "perf vsm_off_scal_high_sp75: 17.3 fps"
   ]
  ],
- "errors": [
-  "screenshot editor_reference_framing produced no file",
-  "screenshot editor_block_close produced no file",
-  "screenshot editor_targets produced no file",
-  "Play started but no player character spawned (check the game mode)"
- ],
+ "errors": [],
  "shots": [
-  "01_editor_overview.png"
+  "01_editor_reference_framing.png",
+  "02_editor_block_close.png",
+  "03_editor_targets.png",
+  "04_editor_overview.png",
+  "05_pie_running.png",
+  "06_pie_sprinting.png",
+  "07_pie_jump.png",
+  "08_pie_crouch.png",
+  "09_pie_vault_wall.png",
+  "10_pie_mantle_block.png",
+  "11_pie_spawn_view.png"
  ],
- "frame_times": {},
- "response": {},
- "traversal": {},
- "perf_sweep": [],
- "introspection": {},
- "trace": [],
- "duration_s": 214.0
+ "frame_times": {
+  "idle": {
+   "frames": 67,
+   "avg_ms": 58.58,
+   "fps": 17.1,
+   "p50_ms": 58.58,
+   "p95_ms": 65.03,
+   "max_ms": 125.0
+  },
+  "run": {
+   "frames": 79,
+   "avg_ms": 57.83,
+   "fps": 17.3,
+   "p50_ms": 57.75,
+   "p95_ms": 61.22,
+   "max_ms": 63.96
+  },
+  "sprint": {
+   "frames": 51,
+   "avg_ms": 58.85,
+   "fps": 17.0,
+   "p50_ms": 58.64,
+   "p95_ms": 62.48,
+   "max_ms": 64.92
+  }
+ },
+ "response": {
+  "run": {
+   "run_top_speed_cm_s": 500,
+   "cmc_running": {
+    "max_walk_speed": 500.0,
+    "max_walk_speed_crouched": 225.0,
+    "max_acceleration": 800.0,
+    "braking_deceleration_walking": 2000.0,
+    "ground_friction": 5.0,
+    "braking_friction": 0.0,
+    "braking_friction_factor": 1.0,
+    "use_separate_braking_friction": true,
+    "jump_z_velocity": 500.0,
+    "gravity_scale": 1.0,
+    "air_control": 0.25,
+    "orient_rotation_to_movement": false,
+    "use_controller_desired_rotation": true
+   },
+   "capsule_moves_ms": 58,
+   "capsule_moves_frame": 0,
+   "capsule_90pct_speed_ms": 575,
+   "feet_move_ms": 113,
+   "feet_move_frame": 1,
+   "capsule_stopped_ms": 290,
+   "stop_distance_cm": 55
+  },
+  "sprint": {
+   "sprint_top_speed_cm_s": 700,
+   "cmc_sprinting": {
+    "max_walk_speed": 700.0,
+    "max_walk_speed_crouched": 225.0,
+    "max_acceleration": 300.0,
+    "braking_deceleration_walking": 500.0,
+    "ground_friction": 3.0,
+    "braking_friction": 0.0,
+    "braking_friction_factor": 1.0,
+    "use_separate_braking_friction": true,
+    "jump_z_velocity": 500.0,
+    "gravity_scale": 1.0,
+    "air_control": 0.25,
+    "orient_rotation_to_movement": false,
+    "use_controller_desired_rotation": true
+   },
+   "sprint_action_found": true,
+   "capsule_90pct_speed_ms": 988
+  },
+  "jump": {
+   "capsule_leaves_ground_ms": 65,
+   "capsule_leaves_ground_frame": 0,
+   "body_moves_ms": 65,
+   "jump_height_cm": 98
+  },
+  "crouch": {
+   "crouch_action_found": true,
+   "is_crouched": true
+  }
+ },
+ "traversal": {
+  "vault_wall": {
+   "obstacle_height_cm": 90,
+   "obstacle_depth_cm": 35,
+   "jump_pressed_at_distance_cm": 137,
+   "capsule_peak_rise_cm": 90,
+   "end": [
+    1249,
+    -300,
+    0
+   ],
+   "outcome": "went over (vault/hurdle)"
+  },
+  "mantle_block": {
+   "obstacle_height_cm": 100,
+   "obstacle_depth_cm": 120,
+   "jump_pressed_at_distance_cm": 144,
+   "capsule_peak_rise_cm": 100,
+   "end": [
+    1382,
+    375,
+    0
+   ],
+   "outcome": "went over (vault/hurdle)"
+  }
+ },
+ "perf_sweep": [
+  {
+   "profile": "as_is",
+   "frames": 68,
+   "avg_ms": 57.82,
+   "fps": 17.3,
+   "p50_ms": 58.05,
+   "p95_ms": 63.01,
+   "max_ms": 125.0
+  },
+  {
+   "profile": "vsm_off",
+   "frames": 70,
+   "avg_ms": 57.53,
+   "fps": 17.4,
+   "p50_ms": 57.37,
+   "p95_ms": 61.15,
+   "max_ms": 66.87
+  },
+  {
+   "profile": "vsm_off_scal_high",
+   "frames": 75,
+   "avg_ms": 53.92,
+   "fps": 18.5,
+   "p50_ms": 50.78,
+   "p95_ms": 65.32,
+   "max_ms": 67.08
+  },
+  {
+   "profile": "vsm_off_scal_high_sp75",
+   "frames": 70,
+   "avg_ms": 57.83,
+   "fps": 17.3,
+   "p50_ms": 57.58,
+   "p95_ms": 60.27,
+   "max_ms": 64.01
+  }
+ ],
+ "introspection": {
+  "input_subsystems_found": [
+   "/Engine/Transient.UnrealEdEngine_0:LocalPlayer_0.EnhancedInputLocalPlayerSubsystem_0"
+  ],
+  "input_actions": {
+   "IA_Aim": "/Game/Input/IA_Aim",
+   "IA_Crouch": "/Game/Input/IA_Crouch",
+   "IA_Jump": "/Game/Input/IA_Jump",
+   "IA_Look": "/Game/Input/IA_Look",
+   "IA_Look_Gamepad": "/Game/Input/IA_Look_Gamepad",
+   "IA_Move": "/Game/Input/IA_Move",
+   "IA_Move_WorldSpace": "/Game/Input/IA_Move_WorldSpace",
+   "IA_Sprint": "/Game/Input/IA_Sprint",
+   "IA_Strafe": "/Game/Input/IA_Strafe",
+   "IA_Walk": "/Game/Input/IA_Walk",
+   "IA_NextCharacter": "/Game/Input/IA_NextCharacter",
+   "IA_Interact": "/Game/Input/IA_Interact",
+   "IA_Traverse": "/Game/Input/IA_Traverse"
+  },
+  "input_actions_used": {
+   "move": "/Game/Input/IA_Move.IA_Move",
+   "jump": "/Game/Input/IA_Jump.IA_Jump",
+   "sprint": "/Game/Input/IA_Sprint.IA_Sprint",
+   "walk": "/Game/Input/IA_Walk.IA_Walk",
+   "crouch": "/Game/Input/IA_Crouch.IA_Crouch"
+  },
+  "input_mode": "enhanced_input:object_iterator",
+  "character": {
+   "class": "/Game/Blueprints/CBP_SandboxCharacter.CBP_SandboxCharacter_C",
+   "cmc_idle": {
+    "max_walk_speed": 500.0,
+    "max_walk_speed_crouched": 225.0,
+    "max_acceleration": 800.0,
+    "braking_deceleration_walking": 2000.0,
+    "ground_friction": 5.0,
+    "braking_friction": 0.0,
+    "braking_friction_factor": 1.0,
+    "use_separate_braking_friction": true,
+    "jump_z_velocity": 500.0,
+    "gravity_scale": 1.0,
+    "air_control": 0.25,
+    "orient_rotation_to_movement": false,
+    "use_controller_desired_rotation": true
+   },
+   "bp_properties_found": {
+    "Gait": "<E_Gait.RUN: 1>",
+    "CharacterInputState": "<Struct 'CharacterInputState' (0x7136381539) {}>"
+   },
+   "components": {
+    "CollisionCylinder": "CapsuleComponent",
+    "Arrow": "ArrowComponent",
+    "CharMoveComp": "CharacterMovementComponent",
+    "CharacterMesh0": "SkeletalMeshComponent",
+    "MotionWarping": "MotionWarpingComponent",
+    "SpringArm": "SpringArmComponent",
+    "Camera(NotUsedByDefault)": "CameraComponent",
+    "CameraProxyMeshComponent_0": "CameraProxyMeshComponent",
+    "DrawFrustumComponent_0": "DrawFrustumComponent",
+    "PreCMCTick": "PreCMCTick_C",
+    "OutputCameraComponent": "CineCameraComponent",
+    "GameplayCamera": "GameplayCameraComponent",
+    "CameraProxyMeshComponent_1": "CameraProxyMeshComponent",
+    "DrawFrustumComponent_1": "DrawFrustumComponent",
+    "ControllerGameplayCameraEvaluationComponent": "ControllerGameplayCameraEvaluationComponent",
+    "PawnInputComponent0": "EnhancedInputComponent"
+   },
+   "viewport_px": [
+    2283,
+    1274
+   ]
+  },
+  "move_calibration": {
+   "dx": 267,
+   "dy": 0,
+   "map": [
+    1,
+    0,
+    1.0
+   ]
+  },
+  "cvars_before": {
+   "r.Shadow.Virtual.Enable": 1,
+   "r.Nanite": 1,
+   "r.Lumen.DiffuseIndirect.Allow": 1,
+   "r.Lumen.Reflections.Allow": 1,
+   "r.DynamicGlobalIlluminationMethod": 1,
+   "r.ReflectionMethod": 1,
+   "r.AntiAliasingMethod": 4,
+   "r.ScreenPercentage": 0,
+   "r.VolumetricFog": 1,
+   "sg.ShadowQuality": 3,
+   "sg.GlobalIlluminationQuality": 3,
+   "sg.ReflectionQuality": 3,
+   "sg.PostProcessQuality": 3,
+   "sg.EffectsQuality": 3,
+   "sg.ResolutionQuality": 0,
+   "t.MaxFPS": 0
+  }
+ },
+ "trace": [
+  [
+   "run",
+   69.221,
+   -498,
+   -1500,
+   88,
+   45,
+   0,
+   false
+  ],
+  [
+   "run",
+   69.564,
+   -432,
+   -1500,
+   88,
+   320,
+   0,
+   false
+  ],
+  [
+   "run",
+   69.912,
+   -275,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   70.264,
+   -99,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   70.612,
+   75,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   70.961,
+   250,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   71.308,
+   423,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   71.657,
+   598,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   72.004,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   72.357,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   72.704,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   73.045,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   73.39,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   73.741,
+   681,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   79.621,
+   -498,
+   -1500,
+   88,
+   46,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   79.962,
+   -432,
+   -1500,
+   88,
+   320,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   80.311,
+   -274,
+   -1500,
+   88,
+   546,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   80.665,
+   -51,
+   -1500,
+   88,
+   691,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   81.01,
+   190,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   81.373,
+   443,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   81.718,
+   685,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   82.08,
+   939,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   82.447,
+   1196,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "jump",
+   88.669,
+   -500,
+   -1800,
+   117,
+   0,
+   440,
+   true
+  ],
+  [
+   "jump",
+   88.848,
+   -500,
+   -1800,
+   181,
+   0,
+   262,
+   true
+  ],
+  [
+   "jump",
+   89.029,
+   -500,
+   -1800,
+   212,
+   0,
+   83,
+   true
+  ],
+  [
+   "jump",
+   89.211,
+   -500,
+   -1800,
+   211,
+   0,
+   -95,
+   true
+  ],
+  [
+   "jump",
+   89.389,
+   -500,
+   -1800,
+   179,
+   0,
+   -269,
+   true
+  ],
+  [
+   "jump",
+   89.571,
+   -500,
+   -1800,
+   114,
+   0,
+   -447,
+   true
+  ],
+  [
+   "jump",
+   89.752,
+   -500,
+   -1800,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "jump",
+   89.937,
+   -500,
+   -1800,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "jump",
+   90.117,
+   -500,
+   -1800,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   102.511,
+   -348,
+   -300,
+   88,
+   47,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   102.679,
+   -326,
+   -300,
+   88,
+   184,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   102.852,
+   -280,
+   -300,
+   88,
+   322,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.024,
+   -211,
+   -300,
+   88,
+   460,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.195,
+   -126,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.382,
+   -32,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.565,
+   59,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.747,
+   150,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   103.934,
+   243,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   104.122,
+   310,
+   -300,
+   86,
+   39,
+   -48,
+   false
+  ],
+  [
+   "vault_wall",
+   104.314,
+   330,
+   -300,
+   178,
+   326,
+   324,
+   false
+  ],
+  [
+   "vault_wall",
+   104.499,
+   399,
+   -300,
+   176,
+   412,
+   -83,
+   false
+  ],
+  [
+   "vault_wall",
+   104.688,
+   491,
+   -300,
+   87,
+   500,
+   -332,
+   false
+  ],
+  [
+   "vault_wall",
+   104.871,
+   584,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.057,
+   677,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.477,
+   774,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.505,
+   902,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.624,
+   961,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.796,
+   1047,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   105.974,
+   1136,
+   -300,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   106.146,
+   1217,
+   -300,
+   88,
+   387,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   106.325,
+   1249,
+   -300,
+   88,
+   28,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   106.503,
+   1249,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   106.676,
+   1249,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   106.847,
+   1249,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   107.019,
+   1249,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   107.192,
+   1249,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   117.518,
+   -248,
+   375,
+   88,
+   50,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   117.7,
+   -223,
+   375,
+   88,
+   197,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   117.882,
+   -172,
+   375,
+   88,
+   342,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.061,
+   -94,
+   375,
+   88,
+   487,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.254,
+   1,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.437,
+   92,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.845,
+   186,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.873,
+   310,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   118.988,
+   368,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   119.162,
+   419,
+   375,
+   88,
+   163,
+   1,
+   false
+  ],
+  [
+   "mantle_block",
+   119.338,
+   419,
+   375,
+   186,
+   443,
+   609,
+   false
+  ],
+  [
+   "mantle_block",
+   119.512,
+   506,
+   375,
+   188,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   119.689,
+   595,
+   375,
+   188,
+   500,
+   0,
+   true
+  ],
+  [
+   "mantle_block",
+   119.862,
+   682,
+   375,
+   174,
+   500,
+   -171,
+   true
+  ],
+  [
+   "mantle_block",
+   120.038,
+   769,
+   375,
+   129,
+   500,
+   -342,
+   true
+  ],
+  [
+   "mantle_block",
+   120.27,
+   857,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   120.399,
+   948,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   120.573,
+   1037,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   120.747,
+   1124,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   120.923,
+   1212,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   121.097,
+   1299,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   121.27,
+   1368,
+   375,
+   88,
+   267,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   121.444,
+   1382,
+   375,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   121.836,
+   1382,
+   375,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   121.957,
+   1382,
+   375,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   122.131,
+   1382,
+   375,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   122.308,
+   1382,
+   375,
+   88,
+   0,
+   0,
+   false
+  ]
+ ],
+ "duration_s": 165.6
 }
