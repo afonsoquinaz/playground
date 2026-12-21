@@ -723,8 +723,6 @@ def _tick(delta):
 
 def start():
     global _gen, _tick_handle, _perf_settings, _perf_throttle_before
-    for d in (OUT,):
-        shutil.rmtree(d, ignore_errors=True)
     os.makedirs(SHOT_DIR, exist_ok=True)
     os.makedirs(RAW_DIR, exist_ok=True)
     # Keep full speed if the editor window loses focus during the run.
@@ -751,4 +749,38 @@ def start():
 
 
 _perf_throttle_before = True
-start()
+
+# -ExecutePythonScript runs while the editor is still starting up (startup map loading, asset
+# registry scanning). Building/saving a level at that moment can take the editor down, so wait
+# for a few seconds of normal ticking with the asset registry idle before starting.
+BOOT_MIN_S = float(os.environ.get("PG_BOOT_WAIT", "15"))
+_boot_t0 = now()
+_boot_handle = None
+
+
+def _boot_tick(delta):
+    global _boot_handle
+    try:
+        if now() - _boot_t0 < BOOT_MIN_S:
+            return
+        try:
+            if unreal.AssetRegistryHelpers.get_asset_registry().is_loading_assets():
+                return
+        except Exception:
+            pass
+        unreal.unregister_slate_post_tick_callback(_boot_handle)
+        _boot_handle = None
+        step(f"editor ready after {now() - _boot_t0:.0f} s")
+        start()
+    except Exception:
+        error(f"boot failed:\n{traceback.format_exc()}")
+        try:
+            finish()
+        finally:
+            SL.quit_editor()
+
+
+shutil.rmtree(OUT, ignore_errors=True)
+os.makedirs(OUT, exist_ok=True)
+step("auto_test.py loaded, waiting for the editor to finish starting")
+_boot_handle = unreal.register_slate_post_tick_callback(_boot_tick)

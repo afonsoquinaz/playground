@@ -8,6 +8,9 @@
 # Override the engine path with UE_EDITOR=... if Unreal is installed elsewhere.
 set -uo pipefail
 
+# Everything is inside main(): bash reads the whole function before running it, so the
+# git pull below can safely replace this file while it runs.
+main() {
 MODE="${1:-open}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 PROJECT_DIR="$REPO/PlaygroundUE"
@@ -28,8 +31,12 @@ fi
 
 cd "$REPO" || exit 1
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-say "updating scripts (git pull on $BRANCH)"
-git pull --rebase --autostash || say "git pull failed: continuing with the local scripts"
+[ -z "${PG_UPDATED:-}" ] && say "updating scripts (git pull on $BRANCH)"
+if [ -z "${PG_UPDATED:-}" ]; then
+  git pull --rebase --autostash || say "git pull failed: continuing with the local scripts"
+  # run the freshly pulled version of this script
+  PG_UPDATED=1 exec bash "$REPO/tools/pg.sh" "$@"
+fi
 
 MAP_ARG=()
 [ -f "$PROJECT_DIR/Content/Playground/Maps/L_Range.umap" ] && MAP_ARG=(/Game/Playground/Maps/L_Range)
@@ -48,9 +55,10 @@ case "$MODE" in
     mkdir -p "$PROJECT_DIR/Saved"
     say "running the automated test: hands off the Mac until it finishes (about 5-10 min; first run longer)"
     "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/auto_test.py" \
-      >"$RUN_LOG" 2>&1 &
+      -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
     PID=$!
     START=$(date +%s)
+    say "editor pid $PID — progress: tail -f PlaygroundUE/Saved/pg_test/progress.txt"
     while kill -0 "$PID" 2>/dev/null; do
       sleep 5
       if [ -f "$TEST_OUT/DONE" ] && [ $(( $(date +%s) - $(stat -f %m "$TEST_OUT/DONE") )) -gt 90 ]; then
@@ -96,6 +104,8 @@ case "$MODE" in
       head -n 200 "$DIAG" > "$RESULTS/crash_macos.txt"
     fi
     say "results in docs/shots/latest:"; ls "$RESULTS"
+    say "progress:"; tail -n 15 "$TEST_OUT/progress.txt" 2>/dev/null || echo "(no progress.txt: auto_test.py never started)"
+    say "last editor output:"; grep -vE "^\s*$" "$RUN_LOG" 2>/dev/null | tail -n 25
 
     git add "$RESULTS"
     if git diff --cached --quiet; then
@@ -117,3 +127,6 @@ case "$MODE" in
     die "usage: ./tools/pg.sh open | test"
     ;;
 esac
+}
+
+main "$@"; exit $?
