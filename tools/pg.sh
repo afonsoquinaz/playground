@@ -57,7 +57,7 @@ case "$MODE" in
     mkdir -p "$PROJECT_DIR/Saved"
     say "running the automated test: hands off the Mac until it finishes (about 5-10 min; first run longer)"
     UE_PYTHONPATH="$REPO/unreal_scripts/startup" PG_RUN_SCRIPT="$REPO/unreal_scripts/auto_test.py" \
-      "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} "-ini:EditorPerUserSettings:[/Script/UnrealEd.EditorPerformanceSettings]:bThrottleCPUWhenNotForeground=False" -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
+      "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} "-ini:EditorPerProjectUserSettings:[/Script/UnrealEd.EditorPerformanceSettings]:bThrottleCPUWhenNotForeground=False" -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
     PID=$!
     START=$(date +%s)
     say "editor pid $PID — progress: tail -f PlaygroundUE/Saved/pg_test/progress.txt"

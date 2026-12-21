@@ -632,7 +632,20 @@ def play_part():
     ctx.world = ues.get_game_world()
     ctx.char = GS.get_player_character(ctx.world, 0) if ctx.world else None
     if not ctx.char:
-        error("Play started but no player character spawned (check the game mode)")
+        detail = []
+        try:
+            w = ctx.world
+            detail.append(f"game world: {w.get_name() if w else None}")
+            if w:
+                pc = GS.get_player_controller(w, 0)
+                pawn = GS.get_player_pawn(w, 0)
+                gm = GS.get_game_mode(w)
+                detail.append(f"game mode: {gm.get_class().get_name() if gm else None}")
+                detail.append(f"controller: {pc.get_class().get_name() if pc else None}")
+                detail.append(f"pawn: {pawn.get_class().get_name() if pawn else None}")
+        except Exception as exc:
+            detail.append(f"introspection failed: {exc}")
+        error("Play started but no player character spawned (" + ", ".join(detail) + ")")
         return
     ctx.pc = GS.get_player_controller(ctx.world, 0)
     try:
@@ -775,13 +788,23 @@ def start():
     os.makedirs(SHOT_DIR, exist_ok=True)
     os.makedirs(RAW_DIR, exist_ok=True)
     # Keep full speed if the editor window loses focus during the run.
-    try:
-        _perf_settings = unreal.get_default_object(unreal.EditorPerformanceSettings)
-        _perf_throttle_before = _perf_settings.get_editor_property("throttle_cpu_when_not_foreground")
-        _perf_settings.set_editor_property("throttle_cpu_when_not_foreground", False)
-    except Exception as exc:
-        _perf_settings = None
-        log("background throttling is turned off from the command line by pg.sh")
+    # (the editor drops to 3 fps in the background otherwise: screenshots time out, Play crawls)
+    _perf_settings = None
+    problems = []
+    for getter in (lambda: unreal.get_default_object(unreal.EditorPerformanceSettings),
+                   lambda: unreal.EditorPerformanceSettings.get_default_object()):
+        try:
+            cdo = getter()
+            _perf_throttle_before = cdo.get_editor_property("throttle_cpu_when_not_foreground")
+            cdo.set_editor_property("throttle_cpu_when_not_foreground", False)
+            _perf_settings = cdo
+            break
+        except Exception as exc:
+            problems.append(f"{type(exc).__name__}: {exc}")
+    if _perf_settings is not None:
+        log(f"background throttling off (was {_perf_throttle_before})")
+    else:
+        log(f"background throttling: Python could not reach the setting ({'; '.join(problems)}); relying on pg.sh -ini")
     step(f"auto_test started (UE {report['engine']})")
     try:
         step("build L_Range")
