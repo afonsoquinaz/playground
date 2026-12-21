@@ -1,10 +1,13 @@
-# Playground auto test — 2026-12-21 16:43:52
+# Playground auto test — 2026-12-21 16:51:24
 
-UE 5.6.0-43139311+++UE5+Release-5.6 · 69.4 s
+UE 5.6.0-43139311+++UE5+Release-5.6 · 214.0 s
 
 ## Errors
 
-- play part failed:
+- screenshot editor_reference_framing produced no file
+- screenshot editor_block_close produced no file
+- screenshot editor_targets produced no file
+- Play started but no player character spawned (check the game mode)
 
 ## Frame times
 
@@ -24,7 +27,4 @@ UE 5.6.0-43139311+++UE5+Release-5.6 · 69.4 s
 
 ## Screenshots
 
-- 01_editor_reference_framing.png
-- 02_editor_block_close.png
-- 03_editor_targets.png
-- 04_editor_overview.png
+- 01_editor_overview.png

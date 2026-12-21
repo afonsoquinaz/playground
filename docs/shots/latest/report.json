@@ -1,60 +1,72 @@
 {
  "engine": "5.6.0-43139311+++UE5+Release-5.6",
- "started": "2026-12-21 16:43:52",
+ "started": "2026-12-21 16:51:24",
  "steps": [
   [
    0.0,
    "auto_test.py loaded, waiting for the editor to finish starting"
   ],
   [
-   15.09,
+   15.21,
    "editor ready after 15 s"
   ],
   [
-   15.09,
+   15.21,
    "auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)"
   ],
   [
-   15.09,
+   15.21,
    "build L_Range"
   ],
   [
-   15.93,
+   26.68,
    "build done"
   ],
   [
-   15.93,
+   26.68,
    "waiting for shader compilation and streaming"
   ],
   [
-   16.75,
+   27.49,
    "shaders ready"
   ],
   [
-   16.76,
+   27.5,
    "warm-up 20 s"
   ],
   [
-   37.09,
+   47.5,
    "editor screenshots"
   ],
   [
-   65.85,
+   66.51,
+   "ERROR screenshot editor_reference_framing produced no file"
+  ],
+  [
+   85.5,
+   "ERROR screenshot editor_block_close produced no file"
+  ],
+  [
+   104.17,
+   "ERROR screenshot editor_targets produced no file"
+  ],
+  [
+   120.93,
    "start Play"
   ],
   [
-   66.39,
-   "ERROR play part failed:"
+   211.02,
+   "ERROR Play started but no player character spawned (check the game mode)"
   ]
  ],
  "errors": [
-  "play part failed:\nTraceback (most recent call last):\n  File \"/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py\", line 686, in main\n    yield from gen()\n  File \"/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py\", line 603, in play_part\n    ctx.sub = input_subsystem(ctx.pc)\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py\", line 232, in input_subsystem\n    lib = unreal.SubsystemBlueprintLibrary\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'unreal' has no attribute 'SubsystemBlueprintLibrary'\n"
+  "screenshot editor_reference_framing produced no file",
+  "screenshot editor_block_close produced no file",
+  "screenshot editor_targets produced no file",
+  "Play started but no player character spawned (check the game mode)"
  ],
  "shots": [
-  "01_editor_reference_framing.png",
-  "02_editor_block_close.png",
-  "03_editor_targets.png",
-  "04_editor_overview.png"
+  "01_editor_overview.png"
  ],
  "frame_times": {},
  "response": {},
@@ -62,5 +74,5 @@
  "perf_sweep": [],
  "introspection": {},
  "trace": [],
- "duration_s": 69.4
+ "duration_s": 214.0
 }
