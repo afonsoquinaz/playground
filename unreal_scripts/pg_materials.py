@@ -229,8 +229,9 @@ def ground_material(t):
     macro = g.mask(g.tex(t["D"], g.div(xy, 4100.0), ST.SAMPLERTYPE_COLOR), r=True)
     macro_f = g.lerp(0.82, 1.12, g.remap01(macro, 0.25, 0.6))
 
-    # The scan is warm brown; the reference pad is a light, slightly cool grey.
-    base = g.mul(g.mul(g.desat(col, 0.65), macro_f), g.vec3(1.18, 1.18, 1.22))
+    # The scan is warm brown; the reference pad is a light, slightly cool grey, so take
+    # nearly all of the colour out and keep only the scan's luminance detail.
+    base = g.mul(g.mul(g.desat(col, 0.9), macro_f), g.vec3(1.12, 1.15, 1.20))
 
     # Sawcut expansion joints on a 6 m grid: distance (cm) to the nearest joint line.
     cell = g.div(xy, 600.0)
@@ -239,7 +240,7 @@ def ground_material(t):
     fade = g.sub(1.0, g.remap01(depth, 1200.0, 5000.0))  # fade before the thin lines alias
     joint = g.mul(g.sub(1.0, g.remap01(dist, 0.5, 1.4)), fade)
     grime = g.mul(g.sub(1.0, g.remap01(dist, 1.0, 14.0)), g.mul(fade, 0.6))
-    base = g.mul(g.mul(base, g.lerp(1.0, 0.32, joint)), g.lerp(1.0, 0.86, grime))
+    base = g.mul(g.mul(base, g.lerp(1.0, 0.55, joint)), g.lerp(1.0, 0.86, grime))
 
     g.out(base, MP.MP_BASE_COLOR)
     g.out(g.lerp(g.mask(arm, g=True), 1.0, joint), MP.MP_ROUGHNESS)
@@ -271,7 +272,7 @@ def block_material(t):
     col = tri(t["D"], ST.SAMPLERTYPE_COLOR)
     rough = tri(t["ARM"], ST.SAMPLERTYPE_MASKS, {"g": True})
     nrm = tri(t["N"], ST.SAMPLERTYPE_NORMAL)
-    g.out(g.mul(g.desat(col, 0.5), g.vec3(1.12, 1.12, 1.12)), MP.MP_BASE_COLOR)
+    g.out(g.mul(g.desat(col, 0.85), g.vec3(1.08, 1.10, 1.14)), MP.MP_BASE_COLOR)
     g.out(rough, MP.MP_ROUGHNESS)
     g.out(nrm, MP.MP_NORMAL)
     return g.finish()

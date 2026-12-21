@@ -18,6 +18,7 @@ Every step is guarded: an error is recorded in the report and the run still fini
 
 import glob
 import json
+import math
 import os
 import runpy
 import shutil
@@ -194,6 +195,7 @@ def editor_part():
 class Ctx:
     world = pc = char = cmc = mesh = sub = None
     actions = {}
+    input_mode = None
     move_map = (0, 1, 1.0)   # (axis index used for forward, unused, sign); calibrated at start
 
 
@@ -229,23 +231,64 @@ def find_input_actions():
 
 
 def input_subsystem(pc):
-    lib = unreal.SubsystemBlueprintLibrary
+    """The player's EnhancedInputLocalPlayerSubsystem, or None.
+
+    UE 5.6 does not expose SubsystemBlueprintLibrary to Python (its getters are
+    BlueprintInternalUseOnly), so fall back to finding the live instance."""
+    lib = getattr(unreal, "SubsystemBlueprintLibrary", None)
     for fn in ("get_local_player_sub_system_from_player_controller",
                "get_local_player_subsystem_from_player_controller", "get_local_player_subsystem"):
-        f = getattr(lib, fn, None)
+        f = getattr(lib, fn, None) if lib else None
         if f:
             try:
                 s = f(pc, unreal.EnhancedInputLocalPlayerSubsystem)
                 if s:
+                    ctx.input_mode = "enhanced_input:" + fn
                     return s
             except Exception:
                 pass
+    found = []
+    try:
+        for o in unreal.ObjectIterator(unreal.EnhancedInputLocalPlayerSubsystem):
+            path = o.get_path_name()
+            if "Default__" not in path:
+                found.append((path, o))
+    except Exception as e:
+        warn(f"ObjectIterator over EnhancedInputLocalPlayerSubsystem failed: {e!r}")
+    report["introspection"]["input_subsystems_found"] = [p for p, _ in found]
+    if found:
+        ctx.input_mode = "enhanced_input:object_iterator"
+        return found[-1][1]
     return None
 
 
+def _direct(action_key, x, y):
+    """Fallback when Enhanced Input cannot be reached: drive the pawn directly.
+    Skips the input mapping layer, so latency numbers are slightly optimistic."""
+    c = ctx.char
+    if action_key == "move":
+        yaw = math.radians(ctx.pc.get_control_rotation().yaw if ctx.pc else 0.0)
+        fwd = unreal.Vector(math.cos(yaw), math.sin(yaw), 0.0)
+        right = unreal.Vector(-math.sin(yaw), math.cos(yaw), 0.0)
+        c.add_movement_input(fwd * y + right * x, 1.0, False)
+        return True
+    if action_key == "jump":
+        c.jump()
+        return True
+    if action_key == "crouch":
+        if ctx.cmc and ctx.cmc.is_crouching():
+            c.un_crouch(False)
+        else:
+            c.crouch(False)
+        return True
+    return False   # sprint/walk are gait variables inside the GASP Blueprint
+
+
 def inject(action_key, x=1.0, y=0.0):
+    if not ctx.sub:
+        return _direct(action_key, x, y) if ctx.char else False
     act = ctx.actions.get(action_key)
-    if not act or not ctx.sub:
+    if not act:
         return False
     vec = unreal.Vector(x, y, 0.0)
     f = getattr(ctx.sub, "inject_input_vector_for_action", None)
@@ -603,7 +646,10 @@ def play_part():
     ctx.sub = input_subsystem(ctx.pc)
     ctx.actions = find_input_actions()
     if not ctx.sub:
-        error("Enhanced Input subsystem not reachable from Python: no input can be injected")
+        ctx.input_mode = "direct_pawn_calls"
+        warn("Enhanced Input subsystem not reachable: driving the pawn directly (no sprint)")
+    report["introspection"]["input_mode"] = ctx.input_mode
+    step(f"input mode: {ctx.input_mode}")
     introspect_character()
     face(0.0)
     yield from wait(4.0)
@@ -619,7 +665,8 @@ def play_part():
         try:
             yield from gen()
         except Exception:
-            error(f"play step {name} failed:\n{traceback.format_exc()}")
+            tb = traceback.format_exc()
+            error(f"play step {name} failed: {tb.strip().splitlines()[-1]}\n{tb}")
             _frame_bucket = None
 
 
@@ -685,7 +732,9 @@ def main():
         try:
             yield from gen()
         except Exception:
-            error(f"{name} part failed:\n{traceback.format_exc()}")
+            tb = traceback.format_exc()
+            last = tb.strip().splitlines()[-1]
+            error(f"{name} part failed: {last}\n{tb}")
     if _in_pie():
         les.editor_request_end_play()
         yield from wait(3.0)
@@ -732,7 +781,7 @@ def start():
         _perf_settings.set_editor_property("throttle_cpu_when_not_foreground", False)
     except Exception as exc:
         _perf_settings = None
-        warn(f"could not disable background throttling: {exc}")
+        log("background throttling is turned off from the command line by pg.sh")
     step(f"auto_test started (UE {report['engine']})")
     try:
         step("build L_Range")

@@ -254,7 +254,22 @@ sun_c.set_editor_property("atmosphere_sun_light", True)
 sun_c.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
 tag(sun, "Sun", "Lighting")
 
-tag(eas.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0)), "SkyAtmosphere", "Lighting")
+def set_props(comp, **props):
+    """Set properties one by one, logging (not failing on) names this engine version lacks."""
+    for k, v in props.items():
+        try:
+            comp.set_editor_property(k, v)
+        except Exception as exc:
+            unreal.log_warning(f"[build_range] {comp.get_name()}.{k}: {exc}")
+
+
+atmo = eas.spawn_actor_from_class(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0))
+# More Mie scattering gives the pale, hazy sky of the reference instead of a deep blue one,
+# and a longer aerial perspective fades the far ground and mountains into that haze.
+set_props(atmo.get_component_by_class(unreal.SkyAtmosphereComponent),
+          mie_scattering_scale=0.008, aerial_perspective_view_distance_scale=3.0,
+          ground_albedo=unreal.Color(r=150, g=150, b=150, a=255))
+tag(atmo, "SkyAtmosphere", "Lighting")
 
 sky = eas.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 500))
 sky_c = sky.get_component_by_class(unreal.SkyLightComponent)
@@ -264,10 +279,13 @@ tag(sky, "SkyLight", "Lighting")
 
 fog = eas.spawn_actor_from_class(unreal.ExponentialHeightFog, unreal.Vector(0, 0, 0))
 fog_c = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
-fog_c.set_editor_property("fog_density", 0.02)
-fog_c.set_editor_property("fog_height_falloff", 0.2)
-fog_c.set_editor_property("start_distance", 3000.0)
-fog_c.set_editor_property("enable_volumetric_fog", False)  # too heavy for the M1
+# The default fog colour is a fixed blue far darker than this sky, which turned the far ground
+# into a dark blue band under the horizon. Black inscattering leaves only the sky atmosphere's
+# own ambient colour, so the far ground fades into the same haze as the sky above it.
+set_props(fog_c, fog_density=0.008, fog_height_falloff=0.2, start_distance=3000.0,
+          fog_inscattering_luminance=unreal.LinearColor(0.0, 0.0, 0.0, 1.0),
+          sky_atmosphere_ambient_contribution_color_scale=unreal.LinearColor(1.0, 1.0, 1.0, 1.0),
+          enable_volumetric_fog=False)  # too heavy for the M1
 tag(fog, "HeightFog", "Lighting")
 
 # ---------------------------------------------------------------- game mode
