@@ -63,11 +63,17 @@ def now():
 def step(msg):
     log(msg)
     report["steps"].append([round(now() - _t_start, 2), msg])
+    try:  # written as we go, so a crash still leaves a trail
+        with open(os.path.join(OUT, "progress.txt"), "a") as f:
+            f.write(f"{now() - _t_start:7.1f}s  {msg}\n")
+    except OSError:
+        pass
 
 
 def error(msg):
     warn(msg)
     report["errors"].append(msg)
+    step(f"ERROR {msg.splitlines()[0]}")
 
 
 def wait(seconds):
@@ -729,12 +735,15 @@ def start():
     except Exception as exc:
         _perf_settings = None
         warn(f"could not disable background throttling: {exc}")
+    step(f"auto_test started (UE {report['engine']})")
     try:
         step("build L_Range")
         runpy.run_path(os.path.join(_here, "build_range.py"), run_name="__main__")
+        step("build done")
         if hasattr(unreal, "AutomationLibrary") and hasattr(unreal.AutomationLibrary, "finish_loading_before_screenshot"):
             step("waiting for shader compilation and streaming")
             unreal.AutomationLibrary.finish_loading_before_screenshot()
+            step("shaders ready")
     except Exception:
         error(f"build failed:\n{traceback.format_exc()}")
     _gen = main()

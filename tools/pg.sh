@@ -44,9 +44,11 @@ case "$MODE" in
 
   test)
     rm -rf "$TEST_OUT"
+    RUN_LOG="$PROJECT_DIR/Saved/pg_editor_output.txt"
+    mkdir -p "$PROJECT_DIR/Saved"
     say "running the automated test: hands off the Mac until it finishes (about 5-10 min; first run longer)"
     "$UE" "$PROJECT" ${MAP_ARG[@]+"${MAP_ARG[@]}"} -ExecutePythonScript="$REPO/unreal_scripts/auto_test.py" \
-      >/dev/null 2>&1 &
+      >"$RUN_LOG" 2>&1 &
     PID=$!
     START=$(date +%s)
     while kill -0 "$PID" 2>/dev/null; do
@@ -58,7 +60,8 @@ case "$MODE" in
         say "time limit (${LIMIT_MIN} min) reached: closing the editor"; kill "$PID" 2>/dev/null; sleep 5
       fi
     done
-    say "editor closed after $(( ($(date +%s) - START) / 60 )) min"
+    wait "$PID" 2>/dev/null; EXIT_CODE=$?
+    say "editor closed after $(( ($(date +%s) - START) / 60 )) min (exit code $EXIT_CODE)"
 
     rm -rf "$RESULTS" && mkdir -p "$RESULTS"
     # Screenshots as JPEG (small, no Git LFS needed), longest side 1600 px.
@@ -67,9 +70,30 @@ case "$MODE" in
       sips -s format jpeg -s formatOptions 85 -Z 1600 "$f" --out "$RESULTS/$(basename "${f%.png}").jpg" >/dev/null
     done
     cp "$TEST_OUT"/report.md "$TEST_OUT"/report.json "$RESULTS"/ 2>/dev/null || echo "no report produced" > "$RESULTS/report.md"
-    LOG="$PROJECT_DIR/Saved/Logs/PlaygroundUE.log"
-    if [ -f "$LOG" ]; then
-      { grep -E "\[pg\]|\[build_range\]|Error|Python|Traceback|Warning: .*(Material|Texture|Shader)" "$LOG" | tail -n 600; } > "$RESULTS/log.txt"
+    # Diagnostics. On the Mac the editor log is usually in ~/Library/Logs/Unreal Engine/, not Saved/.
+    {
+      echo "exit code: $EXIT_CODE"; echo "--- progress"; cat "$TEST_OUT/progress.txt" 2>/dev/null
+      echo "--- editor stdout/stderr (tail)"; tail -n 150 "$RUN_LOG" 2>/dev/null
+    } > "$RESULTS/run.txt"
+    LOG="$(ls -t "$HOME/Library/Logs/Unreal Engine/PlaygroundUEEditor/"*.log "$PROJECT_DIR/Saved/Logs/"*.log 2>/dev/null | head -n 1)"
+    if [ -n "$LOG" ]; then
+      {
+        echo "log: $LOG"
+        echo "--- filtered"
+        grep -E "\[pg\]|\[build_range\]|Error|Fatal|Assertion|Python|Traceback|Warning: .*(Material|Texture|Shader)" "$LOG" | tail -n 400
+        echo "--- last 250 lines"
+        tail -n 250 "$LOG"
+      } > "$RESULTS/log.txt"
+    fi
+    CRASH="$(ls -td "$PROJECT_DIR/Saved/Crashes/"*/ "$HOME/Library/Logs/Unreal Engine/PlaygroundUEEditor/Crashes/"*/ 2>/dev/null | head -n 1)"
+    if [ -n "$CRASH" ] && [ "$(stat -f %m "$CRASH")" -ge "$START" ]; then
+      for f in "$CRASH"*.xml "$CRASH"*.log; do
+        [ -f "$f" ] && tail -n 300 "$f" > "$RESULTS/crash_$(basename "$f").txt"
+      done
+    fi
+    DIAG="$(ls -t "$HOME/Library/Logs/DiagnosticReports/"UnrealEditor* 2>/dev/null | head -n 1)"
+    if [ -n "$DIAG" ] && [ "$(stat -f %m "$DIAG")" -ge "$START" ]; then
+      head -n 200 "$DIAG" > "$RESULTS/crash_macos.txt"
     fi
     say "results in docs/shots/latest:"; ls "$RESULTS"
 
