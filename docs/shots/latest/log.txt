@@ -1,317 +1,318 @@
 log: /Users/afonsoquinaz/Library/Logs/Unreal Engine/PlaygroundUEEditor/PlaygroundUE.log
 --- filtered
 LogPluginManager: Mounting Engine plugin PythonScriptPlugin
-[2026.12.21-17.33.12:224][  0]LogAudioMixerAudioUnit: Warning: Error querying Sample Rate: 2003332927
-[2026.12.21-17.33.13:710][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
-[2026.12.21-17.33.13:710][  0]LogPython: Using Python 3.11.8
-[2026.12.21-17.33.14:108][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
-[2026.12.21-17.33.22:633][  0]LogMaterial: Warning: [AssetLog] /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Content/Characters/Echo/Materials/M_TeethNew.uasset: Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
-[2026.12.21-17.33.22:704][  0]LogMaterial: Warning: [AssetLog] /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Content/Characters/Echo/Materials/EyeMaterials/M_EyeRefractive.uasset: Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
-[2026.12.21-17.33.26:784][  0]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 0.08ms to complete.
-[2026.12.21-17.33.29:636][  0]LogPython: Display: Running start-up script /Users/Shared/Epic Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
-[2026.12.21-17.33.30:303][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
-[2026.12.21-17.33.30:313][  0]LogPython: Display: Running start-up script /Users/Shared/Epic Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 677.295 ms
-[2026.12.21-17.33.30:358][  0]LogPython: Display: Running start-up script /Users/afonsoquinaz/Projects/playground/unreal_scripts/startup/init_unreal.py... started...
-[2026.12.21-17.33.30:361][  0]LogPython: [pg] startup hook: will run /Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py once the editor is idle
-[2026.12.21-17.33.30:362][  0]LogPython: Display: Running start-up script /Users/afonsoquinaz/Projects/playground/unreal_scripts/startup/init_unreal.py... took 3.375 ms (total: 680.670 ms)
-[2026.12.21-17.33.35:421][ 26]LogPython: [pg] startup hook: running /Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py after 5 s
-[2026.12.21-17.33.35:614][ 26]LogPython: [pg] auto_test.py loaded, waiting for the editor to finish starting
-[2026.12.21-17.33.50:680][155]LogPython: [pg] editor ready after 15 s
-[2026.12.21-17.33.50:681][155]LogPython: [pg] background throttling: Python could not reach the setting (AttributeError: module 'unreal' has no attribute 'EditorPerformanceSettings'; AttributeError: module 'unreal' has no attribute 'EditorPerformanceSettings'); relying on pg.sh -ini
-[2026.12.21-17.33.50:681][155]LogPython: [pg] auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)
-[2026.12.21-17.33.50:681][155]LogPython: [pg] build L_Range
-[2026.12.21-17.33.51:110][155]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:144: RuntimeWarning: LevelEditorSubsystem: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
-[2026.12.21-17.33.51:156][155]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 0.054ms to complete.
-[2026.12.21-17.33.51:298][155]LogPython: [build_range] vault block uses /Game/LevelPrototyping/LevelBlock_Traversable
-[2026.12.21-17.33.51:319][155]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:208: RuntimeWarning: EditorActorSubsystem: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
-[2026.12.21-17.33.51:326][155]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:107: RuntimeWarning: Actor: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
-[2026.12.21-17.33.51:334][155]LogPython: [pg] VaultBlock: bounds centre <Struct 'Vector' (0x71fb60db40) {x: 510.000000, y: 375.000000, z: 50.000000}>, half size <Struct 'Vector' (0x71fb674880) {x: 60.000000, y: 125.000000, z: 50.000000}>
-[2026.12.21-17.33.51:370][155]LogPython: [pg] VaultWall: bounds centre <Struct 'Vector' (0x71fb60db40) {x: 367.500000, y: -300.000000, z: 45.000000}>, half size <Struct 'Vector' (0x71fb6749c0) {x: 17.500000, y: 150.000000, z: 45.000000}>
-[2026.12.21-17.33.51:420][155]LogPython: Warning: [build_range] SkyAtmosphereComponent.aerial_perspective_view_distance_scale: SkyAtmosphereComponent: Failed to find property 'aerial_perspective_view_distance_scale' for attribute 'aerial_perspective_view_distance_scale' on 'SkyAtmosphereComponent'
-[2026.12.21-17.33.53:638][155]LogPython: [pg] pistol mesh /Game/Playground/Weapons/SM_ServicePistol: bounds min <Struct 'Vector' (0x7138799080) {x: -4.814997, y: -1.612528, z: -5.095424}> max <Struct 'Vector' (0x7138799098) {x: 17.376711, y: 1.569906, z: 7.853058}>
-[2026.12.21-17.33.53:714][155]LogMaterial: Warning: [AssetLog] /Game/Playground/Materials/M_PG_BulletHole.M_PG_BulletHole: Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
-[2026.12.21-17.34.06:042][155]LogPython: [pg] material /Game/Playground/Materials/M_PG_BulletHole rebuilt (4 nodes)
-[2026.12.21-17.34.06:394][155]LogPython: [build_range] shooting range actor placed (pistol, LMB fire, R reload)
-[2026.12.21-17.34.06:449][155]LogPython: [build_range] game mode override: GM_Sandbox
-[2026.12.21-17.34.06:549][155]LogPython: [build_range] /Game/Playground/Maps/L_Range built and saved
-[2026.12.21-17.34.06:549][155]LogPython: [pg] build done
-[2026.12.21-17.34.06:549][155]LogPython: [pg] waiting for shader compilation and streaming
-[2026.12.21-17.34.07:537][155]LogPython: [pg] shaders ready
-[2026.12.21-17.34.07:550][156]LogPython: [pg] warm-up 20 s
-[2026.12.21-17.34.27:663][327]LogPython: [pg] editor screenshots
-[2026.12.21-17.34.47:066][483]LogPython: [pg] start Play
-[2026.12.21-17.34.47:425][484]LogAudioMixerAudioUnit: Warning: Error querying Sample Rate: 2003332927
-[2026.12.21-17.34.48:171][484]LogPython: [pg] input mode: enhanced_input:object_iterator
-[2026.12.21-17.34.59:399][582]LogPython: [pg] move calibration dx=309 dy=0 -> axis (1, 0, 1.0)
-[2026.12.21-17.35.00:987][596]LogPython: [pg] run start/stop response
-[2026.12.21-17.35.07:665][655]LogPython: [pg] run screenshot
-[2026.12.21-17.35.11:985][692]LogPython: [pg] sprint
-[2026.12.21-17.35.21:035][771]LogPython: [pg] jump in place
-[2026.12.21-17.35.29:979][849]LogPython: [pg] crouch
-[2026.12.21-17.35.36:378][905]LogPython: [pg] traversal vault_wall: face x=350 far x=385 top z=90
-[2026.12.21-17.35.43:278][965]LogPython: [pg] traversal vault_wall: went over (vault/hurdle)
-[2026.12.21-17.35.51:993][ 40]LogPython: [pg] traversal mantle_block: face x=450 far x=570 top z=100
-[2026.12.21-17.35.58:938][101]LogPython: [pg] traversal mantle_block: went over (vault/hurdle)
-[2026.12.21-17.36.07:744][177]LogPython: [pg] shooting
-[2026.12.21-17.36.12:413][218]LogPython: [pg] shot paper_7m: 2/2 hits, last paper 7 m  A-zone
-[2026.12.21-17.36.16:882][257]LogPython: [pg] shot paper_15m: 2/2 hits, last paper 15 m  A-zone
-[2026.12.21-17.36.19:563][281]LogPython: [pg] shot steel_15m: 2/2 hits, last steel 15 m
-[2026.12.21-17.36.24:222][323]LogPython: [pg] shot paper_25m: 2/2 hits, last paper 25 m  body
-[2026.12.21-17.36.26:885][347]LogPython: [pg] shot steel_25m: 2/2 hits, last paper 15 m  A-zone
-[2026.12.21-17.36.32:383][395]LogPython: [pg] render settings sweep
-[2026.12.21-17.36.43:359][488]LogPython: [pg] perf as_is: 9.5 fps
-[2026.12.21-17.36.50:887][555]LogPython: [pg] perf vsm_off: 8.9 fps
-[2026.12.21-17.36.58:281][630]LogPython: [pg] perf vsm_off_scal_high: 10.2 fps
-[2026.12.21-17.37.05:311][691]LogPython: [pg] perf vsm_off_scal_high_sp75: 8.6 fps
-[2026.12.21-17.37.08:680][714]LogPython: [pg] auto test finished in 213.1 s, 0 error(s)
+[2026.12.21-17.39.23:127][  0]LogAudioMixerAudioUnit: Warning: Error querying Sample Rate: 2003332927
+[2026.12.21-17.39.24:007][  0]LogPython: Python enabled via CVar 'Engine.Python.IsEnabledByDefault'
+[2026.12.21-17.39.24:008][  0]LogPython: Using Python 3.11.8
+[2026.12.21-17.39.24:344][  0]LogPython: Display: No pip-enabled plugins with python dependencies found, skipping
+[2026.12.21-17.39.32:199][  0]LogMaterial: Warning: [AssetLog] /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Content/Characters/Echo/Materials/M_TeethNew.uasset: Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
+[2026.12.21-17.39.32:246][  0]LogMaterial: Warning: [AssetLog] /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Content/Characters/Echo/Materials/EyeMaterials/M_EyeRefractive.uasset: Failed to compile Material for platform SF_METAL_SM5, Default Material will be used in game.
+[2026.12.21-17.39.36:063][  0]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 0.048ms to complete.
+[2026.12.21-17.39.37:851][  0]LogPython: Display: Running start-up script /Users/Shared/Epic Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... started...
+[2026.12.21-17.39.37:965][  0]LogPython: registering <class 'ControlRigWorkflows.workflow_deformation_rig_preset.provider'>
+[2026.12.21-17.39.37:968][  0]LogPython: Display: Running start-up script /Users/Shared/Epic Games/UE_5.6/Engine/Plugins/Animation/ControlRig/Content/Python/init_unreal.py... took 116.763 ms
+[2026.12.21-17.39.38:017][  0]LogPython: Display: Running start-up script /Users/afonsoquinaz/Projects/playground/unreal_scripts/startup/init_unreal.py... started...
+[2026.12.21-17.39.38:020][  0]LogPython: [pg] startup hook: will run /Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py once the editor is idle
+[2026.12.21-17.39.38:020][  0]LogPython: Display: Running start-up script /Users/afonsoquinaz/Projects/playground/unreal_scripts/startup/init_unreal.py... took 2.883 ms (total: 119.647 ms)
+[2026.12.21-17.39.43:113][ 26]LogPython: [pg] startup hook: running /Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py after 5 s
+[2026.12.21-17.39.43:287][ 26]LogPython: [pg] auto_test.py loaded, waiting for the editor to finish starting
+[2026.12.21-17.39.58:326][147]LogPython: [pg] editor ready after 15 s
+[2026.12.21-17.39.58:326][147]LogPython: [pg] background throttling: Python could not reach the setting (AttributeError: module 'unreal' has no attribute 'EditorPerformanceSettings'; AttributeError: module 'unreal' has no attribute 'EditorPerformanceSettings'); relying on pg.sh -ini
+[2026.12.21-17.39.58:326][147]LogPython: [pg] auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)
+[2026.12.21-17.39.58:326][147]LogPython: [pg] build L_Range
+[2026.12.21-17.39.58:698][147]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:144: RuntimeWarning: LevelEditorSubsystem: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
+[2026.12.21-17.39.58:738][147]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 0.049ms to complete.
+[2026.12.21-17.39.58:879][147]LogPython: [build_range] vault block uses /Game/LevelPrototyping/LevelBlock_Traversable
+[2026.12.21-17.39.58:909][147]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:208: RuntimeWarning: EditorActorSubsystem: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
+[2026.12.21-17.39.58:914][147]LogPython: Warning: /Users/afonsoquinaz/Projects/playground/unreal_scripts/build_range.py:107: RuntimeWarning: Actor: Attempted to access index 0 from array 'CallFunc_GetAllActorsOfClass_OutActors' of length 0 in '/Game/LevelPrototyping/LevelBlock.LevelBlock_C:UserConstructionScript'!
+[2026.12.21-17.39.58:919][147]LogPython: [pg] VaultBlock: bounds centre <Struct 'Vector' (0x71bf167670) {x: 510.000000, y: 375.000000, z: 50.000000}>, half size <Struct 'Vector' (0x720b083fd0) {x: 60.000000, y: 125.000000, z: 50.000000}>
+[2026.12.21-17.39.58:952][147]LogPython: [pg] VaultWall: bounds centre <Struct 'Vector' (0x71bf167670) {x: 367.500000, y: -300.000000, z: 45.000000}>, half size <Struct 'Vector' (0x720b083fd0) {x: 17.500000, y: 150.000000, z: 45.000000}>
+[2026.12.21-17.39.59:001][147]LogPython: Warning: [build_range] SkyAtmosphereComponent.aerial_perspective_view_distance_scale: SkyAtmosphereComponent: Failed to find property 'aerial_perspective_view_distance_scale' for attribute 'aerial_perspective_view_distance_scale' on 'SkyAtmosphereComponent'
+[2026.12.21-17.39.59:031][147]LogPython: [build_range] shooting range actor placed (pistol, LMB fire, R reload)
+[2026.12.21-17.39.59:075][147]LogPython: [build_range] game mode override: GM_Sandbox
+[2026.12.21-17.39.59:163][147]LogPython: [build_range] /Game/Playground/Maps/L_Range built and saved
+[2026.12.21-17.39.59:163][147]LogPython: [pg] build done
+[2026.12.21-17.39.59:163][147]LogPython: [pg] waiting for shader compilation and streaming
+[2026.12.21-17.40.00:038][147]LogPython: [pg] shaders ready
+[2026.12.21-17.40.00:048][148]LogPython: [pg] warm-up 20 s
+[2026.12.21-17.40.20:096][310]LogPython: [pg] editor screenshots
+[2026.12.21-17.40.39:662][460]LogPython: [pg] start Play
+[2026.12.21-17.40.39:879][461]LogAudioMixerAudioUnit: Warning: Error querying Sample Rate: 2003332927
+[2026.12.21-17.40.40:254][461]LogPython: [pg] input mode: enhanced_input:object_iterator
+[2026.12.21-17.40.51:679][555]LogPython: [pg] move calibration dx=285 dy=0 -> axis (1, 0, 1.0)
+[2026.12.21-17.40.53:255][568]LogPython: [pg] run start/stop response
+[2026.12.21-17.40.59:943][624]LogPython: [pg] run screenshot
+[2026.12.21-17.41.04:329][660]LogPython: [pg] sprint
+[2026.12.21-17.41.13:307][734]LogPython: [pg] jump in place
+[2026.12.21-17.41.22:454][807]LogPython: [pg] crouch
+[2026.12.21-17.41.28:932][860]LogPython: [pg] traversal vault_wall: face x=350 far x=385 top z=90
+[2026.12.21-17.41.35:942][917]LogPython: [pg] traversal vault_wall: went over (vault/hurdle)
+[2026.12.21-17.41.44:697][988]LogPython: [pg] traversal mantle_block: face x=450 far x=570 top z=100
+[2026.12.21-17.41.51:753][ 46]LogPython: [pg] traversal mantle_block: went over (vault/hurdle)
+[2026.12.21-17.42.00:516][118]LogPython: [pg] shooting
+[2026.12.21-17.42.02:628][135]LogPython: Warning: [pg] grip fit failed:
+Traceback (most recent call last):
+AttributeError: 'Quat' object has no attribute 'get_forward_vector'
+[2026.12.21-17.42.02:628][135]LogPython: [pg] ERROR grip fit failed:
+[2026.12.21-17.42.08:767][176]LogPython: [pg] shot paper_7m: 2/2 hits, last paper 7 m  A-zone
+[2026.12.21-17.42.15:198][251]LogPython: [pg] shot paper_15m: 2/2 hits, last paper 15 m  A-zone
+[2026.12.21-17.42.18:734][281]LogPython: [pg] shot steel_15m: 2/2 hits, last steel 15 m
+[2026.12.21-17.42.24:102][326]LogPython: [pg] shot paper_25m: 2/2 hits, last paper 25 m  A-zone
+[2026.12.21-17.42.27:875][358]LogPython: [pg] shot steel_25m: 1/2 hits, last steel 25 m
+[2026.12.21-17.42.31:618][390]LogPython: [pg] render settings sweep
+[2026.12.21-17.42.42:653][467]LogPython: [pg] perf as_is: 9.0 fps
+[2026.12.21-17.42.50:203][492]LogPython: [pg] perf vsm_off: 8.0 fps
+[2026.12.21-17.42.57:542][514]LogPython: [pg] perf vsm_off_scal_high: 8.0 fps
+[2026.12.21-17.43.04:546][535]LogPython: [pg] perf vsm_off_scal_high_sp75: 8.0 fps
+[2026.12.21-17.43.07:882][545]LogPython: [pg] auto test finished in 204.6 s, 1 error(s)
 --- last 250 lines
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display: Percentage time preprocessing: 23.80%
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display: Effective parallelization: 3.33 (times faster than compiling all shaders on one thread). Compare with number of workers: 4 - 0.832356
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display: Top 5 most expensive shader types by average time:
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display:                                                 FLumenCardVS (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display:                                                 FLumenCardPS (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display:                                 TBasePassVSFNoLightMapPolicy (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:678][363]LogShaderCompilers: Display:                                                FAnisotropyPS (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                 TBasePassPSFNoLightMapPolicy (compiled    2 times, average 2.42 sec, max 2.86 sec, min 1.99 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Top 5 shader types by total compile time:
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                 TBasePassPSFNoLightMapPolicy - 11.40% of total time (compiled    2 times, average 2.42 sec, max 2.86 sec, min 1.99 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                                 FLumenCardVS - 6.73% of total time (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                                 FLumenCardPS - 6.73% of total time (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                 TBasePassVSFNoLightMapPolicy - 6.73% of total time (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display:                                                FAnisotropyPS - 6.72% of total time (compiled    1 times, average 2.86 sec, max 2.86 sec, min 2.86 sec)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: === Material stats ===
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Materials Cooked:        0
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Materials Translated:    239
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Material Total Translate Time: 0.16 s
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Material Translation Only: 0.11 s (69%)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Material DDC Serialization Only: 0.00 s (2%)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: Material Cache Hits: 54 (23%)
-[2026.12.21-17.36.28:679][363]LogShaderCompilers: Display: ================================================
-[2026.12.21-17.36.31:370][385]LogCore: Display: Tracing Screenshot "HighresScreenshot00000" taken with size: 1920 x 1080
-[2026.12.21-17.36.31:660][386]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00000.png
-[2026.12.21-17.36.32:383][395]LogPython: [pg] render settings sweep
-[2026.12.21-17.36.35:266][418]LogCore: Display: Tracing Screenshot "HighresScreenshot00000" taken with size: 1920 x 1080
-[2026.12.21-17.36.35:547][419]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00000.png
-[2026.12.21-17.36.43:359][488]LogPython: [pg] perf as_is: 9.5 fps
-[2026.12.21-17.36.43:703][488]r.Shadow.Virtual.Enable = "0"
-[2026.12.21-17.36.50:887][555]LogPython: [pg] perf vsm_off: 8.9 fps
-[2026.12.21-17.36.51:214][555]r.Shadow.Virtual.Enable = "0"
-[2026.12.21-17.36.51:215][555]LogConfig: Applying CVar settings from Section [ShadowQuality@2] File [Scalability]
-[2026.12.21-17.36.51:215][555]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:4]]
-[2026.12.21-17.36.51:215][555]LogConfig: Set CVar [[r.Shadow.MaxResolution:1024]]
-[2026.12.21-17.36.51:215][555]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.04]]
-[2026.12.21-17.36.51:215][555]LogConfig: Set CVar [[r.Shadow.DistanceScale:0.85]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:0.8]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:0.5]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:16]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:64]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:2048]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:0.0]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:0.0]]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:4]]
-[2026.12.21-17.36.51:216][555]sg.ShadowQuality = "2"
-[2026.12.21-17.36.51:216][555]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@2] File [Scalability]
-[2026.12.21-17.36.51:216][555]LogConfig: Set CVar [[r.AOQuality:1]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:4]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:64]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:128]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:8]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:3]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:0]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:16]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:32]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:16]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:1]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:1]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:0]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:0]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:64]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:0]]
-[2026.12.21-17.36.51:217][555]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:0]] deferred - dummy variable created
-[2026.12.21-17.36.51:217][555]sg.GlobalIlluminationQuality = "2"
-[2026.12.21-17.36.51:217][555]LogConfig: Applying CVar settings from Section [ReflectionQuality@2] File [Scalability]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.SSR.Quality:2]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:1]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:2]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.2]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.4]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:3]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:1]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:0]]
-[2026.12.21-17.36.51:217][555]sg.ReflectionQuality = "2"
-[2026.12.21-17.36.51:217][555]LogConfig: Applying CVar settings from Section [PostProcessQuality@2] File [Scalability]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.MotionBlurQuality:3]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.6]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.5]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.FastBlurThreshold:3]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Upscale.Quality:2]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.Filter.SizeScale:0.8]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:0        ; lower gathering accumulator quality]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:2          ; Max3x3 postfilering method]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:1    ; no background occlusion]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:0      ; no bokeh simulation when scattering]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.04        ; only a maximum of 4% of scattered bokeh]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Recombine.Quality:0                ; no slight out of focus]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:0                ; faster temporal accumulation]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.012   ; required because of AccumulatorQuality=0]]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.012   ; required because of AccumulatorQuality=0]]
-[2026.12.21-17.36.51:217][555]sg.PostProcessQuality = "2"
-[2026.12.21-17.36.51:217][555]LogConfig: Applying CVar settings from Section [EffectsQuality@2] File [Scalability]
-[2026.12.21-17.36.51:217][555]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:48]]
-[2026.12.21-17.36.51:218][555]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.DetailMode:1]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SSS.SampleSet:1]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SSS.Quality:-1]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SSS.HalfRes:1]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SSGI.Quality:2]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.EmitterSpawnRateScale:0.5]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.ParticleLightQuality:1]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:2]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:64.0]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:64.0]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[fx.Niagara.QualityLevel:2]]
-[2026.12.21-17.36.51:218][555]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:96]]
-[2026.12.21-17.36.51:218][555]sg.EffectsQuality = "2"
-[2026.12.21-17.36.58:281][630]LogPython: [pg] perf vsm_off_scal_high: 10.2 fps
-[2026.12.21-17.36.58:282][630]r.ScreenPercentage = "75"
-[2026.12.21-17.37.05:311][691]LogPython: [pg] perf vsm_off_scal_high_sp75: 8.6 fps
-[2026.12.21-17.37.05:612][691]r.Shadow.Virtual.Enable = "1"
-[2026.12.21-17.37.05:612][691]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
-[2026.12.21-17.37.05:612][691]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
-[2026.12.21-17.37.05:613][691]sg.ShadowQuality = "3"
-[2026.12.21-17.37.05:613][691]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.AOQuality:2]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
-[2026.12.21-17.37.05:614][692]sg.GlobalIlluminationQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSR.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
-[2026.12.21-17.37.05:614][692]sg.ReflectionQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Upscale.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
-[2026.12.21-17.37.05:614][692]sg.PostProcessQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
-[2026.12.21-17.37.05:614][692]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DetailMode:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.Quality:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSGI.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
-[2026.12.21-17.37.05:614][692]sg.EffectsQuality = "3"
-[2026.12.21-17.37.05:614][692]r.ScreenPercentage = "0"
-[2026.12.21-17.37.05:667][692]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.12.21-17.37.05:667][692]LogWorld: BeginTearingDown for /Game/Playground/Maps/UEDPIE_0_L_Range
-[2026.12.21-17.37.05:671][692]LogCameraSystem: Deactivating gameplay camera 'GameplayCamera'.
-[2026.12.21-17.37.05:671][692]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.05:672][692]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.05:676][692]LogPlayLevel: Display: Shutting down PIE online subsystems
-[2026.12.21-17.37.05:689][692]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.05:718][692]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.12.21-17.37.05:719][692]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 2
-[2026.12.21-17.37.05:737][692]LogUObjectHash: Compacting FUObjectHashTables data took   0.93ms
-[2026.12.21-17.37.05:760][693]LogPlayLevel: Display: Destroying online subsystem :Context_3
-[2026.12.21-17.37.08:680][714]LogPython: [pg] auto test finished in 213.1 s, 0 error(s)
-[2026.12.21-17.37.10:761][732]Cmd: QUIT_EDITOR
-[2026.12.21-17.37.10:762][732]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
-[2026.12.21-17.37.10:886][733]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
-[2026.12.21-17.37.11:070][733]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
-[2026.12.21-17.37.11:070][733]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
-[2026.12.21-17.37.11:078][733]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:078][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:112][733]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
-[2026.12.21-17.37.11:113][733]LogStylusInput: Shutting down StylusInput subsystem.
-[2026.12.21-17.37.11:122][733]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
-[2026.12.21-17.37.11:143][733]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:143][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:145][733]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:145][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:151][733]LogRuntimeTelemetry: Recording EnginePreExit events
-[2026.12.21-17.37.11:151][733]LogStudioTelemetry: Ended StudioTelemetry Session
-[2026.12.21-17.37.11:155][733]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={FC29D60A-AF41-5814-0EC8-99A5A1E0C27A}
-[2026.12.21-17.37.11:157][733]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerCoreAudio)...
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Audio Device unregistered from world 'L_Range'.
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
-[2026.12.21-17.37.11:183][733]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
-[2026.12.21-17.37.11:183][733]LogAudio: Display: Audio Device Manager Shutdown
-[2026.12.21-17.37.11:185][733]LogSlate: Window 'PlaygroundUE - Unreal Editor' being destroyed
-[2026.12.21-17.37.11:235][733]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
-[2026.12.21-17.37.11:238][733]LogExit: Preparing to exit.
-[2026.12.21-17.37.11:308][733]LogUObjectHash: Compacting FUObjectHashTables data took   1.23ms
-[2026.12.21-17.37.11:907][733]LogEditorDataStorage: Deinitializing
-[2026.12.21-17.37.12:233][733]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
-[2026.12.21-17.37.12:279][733]LogExit: Editor shut down
-[2026.12.21-17.37.12:282][733]LogExit: Transaction tracking system shut down
-[2026.12.21-17.37.13:087][733]LogExit: Object subsystem successfully closed.
-[2026.12.21-17.37.13:189][733]LogShaderCompilers: Display: Shaders left to compile 0
-[2026.12.21-17.37.13:340][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
-[2026.12.21-17.37.13:340][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
-[2026.12.21-17.37.13:341][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FMoverCVDExtension] ...
-[2026.12.21-17.37.13:345][733]LogMemoryProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LogNetworkingProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LoadingProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LogTimingProfiler: Shutdown
-[2026.12.21-17.37.14:112][733]LogChaosDD: Chaos Debug Draw Shutdown
-[2026.12.21-17.37.14:390][733]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
-[2026.12.21-17.37.14:413][733]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
-[2026.12.21-17.37.14:413][733]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7BFC29D60A-AF41-5814-0EC8-99A5A1E0C27A%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.6.0-43139311%2B%2B%2BUE5%2BRelease-5.6&UserID=c489d53ffb4603b6f96ace8ab7885793%7C6e40c1712e0947eaba148d25798b7d06%7C36EF84A9-C0A3-5394-AF8A-B788B62B00B1&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[2] status=Processing
-[2026.12.21-17.37.14:493][733]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
-[2026.12.21-17.37.14:493][733]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
-[2026.12.21-17.37.14:494][733]LogPakFile: Destroying PakPlatformFile
-[2026.12.21-17.37.14:534][733]LogExit: Exiting.
-[2026.12.21-17.37.14:553][733]Log file closed, 12/21/26 17:37:14
+[2026.12.21-17.41.51:753][ 46]LogPython: [pg] traversal mantle_block: went over (vault/hurdle)
+[2026.12.21-17.41.56:560][ 84]LogCore: Display: Tracing Screenshot "HighresScreenshot00000" taken with size: 1920 x 1080
+[2026.12.21-17.41.56:865][ 85]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00000.png
+[2026.12.21-17.42.00:516][118]LogPython: [pg] shooting
+[2026.12.21-17.42.02:628][135]LogPython: Warning: [pg] grip fit failed:
+Traceback (most recent call last):
+  File "/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py", line 641, in shooting_test
+    fit_grip(rng)
+  File "/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py", line 619, in fit_grip
+    ("x", hand.rotation.get_forward_vector()), ("y", hand.rotation.get_right_vector()), ("z", hand.rotation.get_up_vector()))}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Quat' object has no attribute 'get_forward_vector'
+
+[2026.12.21-17.42.02:628][135]LogPython: [pg] ERROR grip fit failed:
+[2026.12.21-17.42.04:062][145]LogCore: Display: Tracing Screenshot "HighresScreenshot00000" taken with size: 1920 x 1080
+[2026.12.21-17.42.04:347][146]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00000.png
+[2026.12.21-17.42.08:767][176]LogPython: [pg] shot paper_7m: 2/2 hits, last paper 7 m  A-zone
+[2026.12.21-17.42.09:185][181]LogCore: Display: Tracing Screenshot "HighresScreenshot00000" taken with size: 1920 x 1080
+[2026.12.21-17.42.09:467][182]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00000.png
+[2026.12.21-17.42.10:249][203]LogCore: Display: Tracing Screenshot "HighresScreenshot00001" taken with size: 1920 x 1080
+[2026.12.21-17.42.10:532][204]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00001.png
+[2026.12.21-17.42.11:149][219]LogCore: Display: Tracing Screenshot "ScreenShot00000" taken with size: 2880 x 1626
+[2026.12.21-17.42.15:198][251]LogPython: [pg] shot paper_15m: 2/2 hits, last paper 15 m  A-zone
+[2026.12.21-17.42.18:734][281]LogPython: [pg] shot steel_15m: 2/2 hits, last steel 15 m
+[2026.12.21-17.42.19:792][288]LogCore: Display: Tracing Screenshot "HighresScreenshot00001" taken with size: 1920 x 1080
+[2026.12.21-17.42.20:086][289]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00001.png
+[2026.12.21-17.42.24:102][326]LogPython: [pg] shot paper_25m: 2/2 hits, last paper 25 m  A-zone
+[2026.12.21-17.42.27:875][358]LogPython: [pg] shot steel_25m: 1/2 hits, last steel 25 m
+[2026.12.21-17.42.31:618][390]LogPython: [pg] render settings sweep
+[2026.12.21-17.42.34:546][412]LogCore: Display: Tracing Screenshot "HighresScreenshot00001" taken with size: 1920 x 1080
+[2026.12.21-17.42.34:832][413]LogClient: High resolution screenshot saved as /Users/afonsoquinaz/Projects/playground/PlaygroundUE/Saved/Screenshots/MacEditor/HighresScreenshot00001.png
+[2026.12.21-17.42.42:653][467]LogPython: [pg] perf as_is: 9.0 fps
+[2026.12.21-17.42.43:145][467]r.Shadow.Virtual.Enable = "0"
+[2026.12.21-17.42.50:203][492]LogPython: [pg] perf vsm_off: 8.0 fps
+[2026.12.21-17.42.50:213][492]r.Shadow.Virtual.Enable = "0"
+[2026.12.21-17.42.50:214][492]LogConfig: Applying CVar settings from Section [ShadowQuality@2] File [Scalability]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:4]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.MaxResolution:1024]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.04]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.DistanceScale:0.85]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:0.8]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:0.5]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:16]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:64]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:2048]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:0.0]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:0.0]]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:4]]
+[2026.12.21-17.42.50:215][492]sg.ShadowQuality = "2"
+[2026.12.21-17.42.50:215][492]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@2] File [Scalability]
+[2026.12.21-17.42.50:215][492]LogConfig: Set CVar [[r.AOQuality:1]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:4]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:64]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:128]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:8]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:3]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:0]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:16]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:32]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:16]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:1]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:1]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:0]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:0]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:64]]
+[2026.12.21-17.42.50:216][492]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:0]]
+[2026.12.21-17.42.50:217][492]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:0]] deferred - dummy variable created
+[2026.12.21-17.42.50:217][492]sg.GlobalIlluminationQuality = "2"
+[2026.12.21-17.42.50:217][492]LogConfig: Applying CVar settings from Section [ReflectionQuality@2] File [Scalability]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.SSR.Quality:2]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:1]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:2]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.2]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.4]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:3]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:1]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:0]]
+[2026.12.21-17.42.50:217][492]sg.ReflectionQuality = "2"
+[2026.12.21-17.42.50:217][492]LogConfig: Applying CVar settings from Section [PostProcessQuality@2] File [Scalability]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.MotionBlurQuality:3]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.6]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.5]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.FastBlurThreshold:3]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Upscale.Quality:2]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.Filter.SizeScale:0.8]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:0        ; lower gathering accumulator quality]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:2          ; Max3x3 postfilering method]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:1    ; no background occlusion]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:0      ; no bokeh simulation when scattering]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.04        ; only a maximum of 4% of scattered bokeh]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Recombine.Quality:0                ; no slight out of focus]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:0                ; faster temporal accumulation]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.012   ; required because of AccumulatorQuality=0]]
+[2026.12.21-17.42.50:217][492]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.012   ; required because of AccumulatorQuality=0]]
+[2026.12.21-17.42.50:217][492]sg.PostProcessQuality = "2"
+[2026.12.21-17.42.50:218][492]LogConfig: Applying CVar settings from Section [EffectsQuality@2] File [Scalability]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:48]]
+[2026.12.21-17.42.50:218][492]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.DetailMode:1]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SSS.SampleSet:1]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SSS.Quality:-1]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SSS.HalfRes:1]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SSGI.Quality:2]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.EmitterSpawnRateScale:0.5]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.ParticleLightQuality:1]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:2]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:64.0]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:64.0]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[fx.Niagara.QualityLevel:2]]
+[2026.12.21-17.42.50:218][492]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:96]]
+[2026.12.21-17.42.50:218][492]sg.EffectsQuality = "2"
+[2026.12.21-17.42.57:542][514]LogPython: [pg] perf vsm_off_scal_high: 8.0 fps
+[2026.12.21-17.42.57:543][514]r.ScreenPercentage = "75"
+[2026.12.21-17.43.04:546][535]LogPython: [pg] perf vsm_off_scal_high_sp75: 8.0 fps
+[2026.12.21-17.43.04:555][535]r.Shadow.Virtual.Enable = "1"
+[2026.12.21-17.43.04:555][535]LogConfig: Applying CVar settings from Section [ShadowQuality@3] File [Scalability]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.CSM.MaxCascades:10]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.MaxResolution:2048]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.RadiusThreshold:0.01]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.DistanceScale:1.0]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.CSM.TransitionScale:1.0]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.PreShadowResolutionFactor:1.0]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.VolumetricFog.GridPixelSize:8]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.21-17.43.04:556][535]sg.ShadowQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
+[2026.12.21-17.43.04:556][535]sg.GlobalIlluminationQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.21-17.43.04:556][535]sg.ReflectionQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.21-17.43.04:556][535]sg.PostProcessQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.21-17.43.04:556][535]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.21-17.43.04:557][535]sg.EffectsQuality = "3"
+[2026.12.21-17.43.04:557][535]r.ScreenPercentage = "0"
+[2026.12.21-17.43.04:944][536]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.21-17.43.04:945][536]LogWorld: BeginTearingDown for /Game/Playground/Maps/UEDPIE_0_L_Range
+[2026.12.21-17.43.04:962][536]LogCameraSystem: Deactivating gameplay camera 'GameplayCamera'.
+[2026.12.21-17.43.04:965][536]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
+[2026.12.21-17.43.04:972][536]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.04:987][536]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2026.12.21-17.43.05:001][536]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.05:081][536]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.21-17.43.05:083][536]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 2
+[2026.12.21-17.43.05:120][536]LogUObjectHash: Compacting FUObjectHashTables data took   2.12ms
+[2026.12.21-17.43.05:208][537]LogPlayLevel: Display: Destroying online subsystem :Context_1
+[2026.12.21-17.43.07:882][545]LogPython: [pg] auto test finished in 204.6 s, 1 error(s)
+[2026.12.21-17.43.09:910][557]Cmd: QUIT_EDITOR
+[2026.12.21-17.43.09:910][557]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2026.12.21-17.43.09:934][558]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.21-17.43.09:941][558]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.21-17.43.09:942][558]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.21-17.43.09:955][558]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
+[2026.12.21-17.43.09:956][558]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.10:007][558]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.21-17.43.10:008][558]LogStylusInput: Shutting down StylusInput subsystem.
+[2026.12.21-17.43.10:028][558]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.21-17.43.10:080][558]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.21-17.43.10:080][558]LogStudioTelemetry: Ended StudioTelemetry Session
+[2026.12.21-17.43.10:086][558]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={18A91B39-8845-2E29-56C8-4BB2997BF957}
+[2026.12.21-17.43.10:088][558]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerCoreAudio)...
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Audio Device unregistered from world 'L_Range'.
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2026.12.21-17.43.10:126][558]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2026.12.21-17.43.10:126][558]LogAudio: Display: Audio Device Manager Shutdown
+[2026.12.21-17.43.10:130][558]LogSlate: Window 'PlaygroundUE - Unreal Editor' being destroyed
+[2026.12.21-17.43.10:212][558]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.21-17.43.10:213][558]LogExit: Preparing to exit.
+[2026.12.21-17.43.10:355][558]LogUObjectHash: Compacting FUObjectHashTables data took   1.71ms
+[2026.12.21-17.43.11:515][558]LogEditorDataStorage: Deinitializing
+[2026.12.21-17.43.11:862][558]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.21-17.43.11:931][558]LogExit: Editor shut down
+[2026.12.21-17.43.11:935][558]LogExit: Transaction tracking system shut down
+[2026.12.21-17.43.12:956][558]LogExit: Object subsystem successfully closed.
+[2026.12.21-17.43.12:970][558]LogShaderCompilers: Display: Shaders left to compile 0
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FMoverCVDExtension] ...
+[2026.12.21-17.43.13:158][558]LogMemoryProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LogNetworkingProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LoadingProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LogTimingProfiler: Shutdown
+[2026.12.21-17.43.14:012][558]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.21-17.43.14:236][558]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.21-17.43.14:269][558]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
+[2026.12.21-17.43.14:269][558]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B18A91B39-8845-2E29-56C8-4BB2997BF957%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.6.0-43139311%2B%2B%2BUE5%2BRelease-5.6&UserID=c489d53ffb4603b6f96ace8ab7885793%7C6e40c1712e0947eaba148d25798b7d06%7C36EF84A9-C0A3-5394-AF8A-B788B62B00B1&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[2] status=Processing
+[2026.12.21-17.43.14:355][558]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
+[2026.12.21-17.43.14:355][558]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
+[2026.12.21-17.43.14:356][558]LogPakFile: Destroying PakPlatformFile
+[2026.12.21-17.43.14:407][558]LogExit: Exiting.
+[2026.12.21-17.43.14:426][558]Log file closed, 12/21/26 17:43:14

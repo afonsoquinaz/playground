@@ -1,165 +1,166 @@
 exit code: 0
 --- progress
     0.0s  auto_test.py loaded, waiting for the editor to finish starting
-   15.1s  editor ready after 15 s
-   15.1s  auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)
-   15.1s  build L_Range
-   30.9s  build done
-   30.9s  waiting for shader compilation and streaming
-   31.9s  shaders ready
-   31.9s  warm-up 20 s
-   52.0s  editor screenshots
-   71.5s  start Play
-   72.6s  input mode: enhanced_input:object_iterator
-   83.8s  move calibration dx=309 dy=0 -> axis (1, 0, 1.0)
-   85.4s  run start/stop response
-   92.1s  run screenshot
-   96.4s  sprint
-  105.4s  jump in place
-  114.4s  crouch
-  120.8s  traversal vault_wall: face x=350 far x=385 top z=90
-  127.7s  traversal vault_wall: went over (vault/hurdle)
-  136.4s  traversal mantle_block: face x=450 far x=570 top z=100
-  143.3s  traversal mantle_block: went over (vault/hurdle)
-  152.1s  shooting
-  156.8s  shot paper_7m: 2/2 hits, last paper 7 m  A-zone
-  161.3s  shot paper_15m: 2/2 hits, last paper 15 m  A-zone
-  164.0s  shot steel_15m: 2/2 hits, last steel 15 m
-  168.6s  shot paper_25m: 2/2 hits, last paper 25 m  body
-  171.3s  shot steel_25m: 2/2 hits, last paper 15 m  A-zone
-  176.8s  render settings sweep
-  187.7s  perf as_is: 9.5 fps
-  195.3s  perf vsm_off: 8.9 fps
-  202.7s  perf vsm_off_scal_high: 10.2 fps
-  209.7s  perf vsm_off_scal_high_sp75: 8.6 fps
+   15.0s  editor ready after 15 s
+   15.0s  auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)
+   15.0s  build L_Range
+   15.9s  build done
+   15.9s  waiting for shader compilation and streaming
+   16.8s  shaders ready
+   16.8s  warm-up 20 s
+   36.8s  editor screenshots
+   56.4s  start Play
+   57.0s  input mode: enhanced_input:object_iterator
+   68.4s  move calibration dx=285 dy=0 -> axis (1, 0, 1.0)
+   70.0s  run start/stop response
+   76.7s  run screenshot
+   81.0s  sprint
+   90.0s  jump in place
+   99.2s  crouch
+  105.6s  traversal vault_wall: face x=350 far x=385 top z=90
+  112.7s  traversal vault_wall: went over (vault/hurdle)
+  121.4s  traversal mantle_block: face x=450 far x=570 top z=100
+  128.5s  traversal mantle_block: went over (vault/hurdle)
+  137.2s  shooting
+  139.3s  ERROR grip fit failed:
+  145.5s  shot paper_7m: 2/2 hits, last paper 7 m  A-zone
+  151.9s  shot paper_15m: 2/2 hits, last paper 15 m  A-zone
+  155.4s  shot steel_15m: 2/2 hits, last steel 15 m
+  160.8s  shot paper_25m: 2/2 hits, last paper 25 m  A-zone
+  164.6s  shot steel_25m: 1/2 hits, last steel 25 m
+  168.3s  render settings sweep
+  179.4s  perf as_is: 9.0 fps
+  186.9s  perf vsm_off: 8.0 fps
+  194.3s  perf vsm_off_scal_high: 8.0 fps
+  201.3s  perf vsm_off_scal_high_sp75: 8.0 fps
 --- editor stdout/stderr (tail)
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
-[2026.12.21-17.37.05:613][691]sg.ShadowQuality = "3"
-[2026.12.21-17.37.05:613][691]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.AOQuality:2]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
-[2026.12.21-17.37.05:613][691]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
-[2026.12.21-17.37.05:613][692]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
-[2026.12.21-17.37.05:613][692]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
-[2026.12.21-17.37.05:614][692]sg.GlobalIlluminationQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSR.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
-[2026.12.21-17.37.05:614][692]sg.ReflectionQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Upscale.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
-[2026.12.21-17.37.05:614][692]sg.PostProcessQuality = "3"
-[2026.12.21-17.37.05:614][692]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
-[2026.12.21-17.37.05:614][692]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.DetailMode:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.Quality:1]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SSGI.Quality:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
-[2026.12.21-17.37.05:614][692]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
-[2026.12.21-17.37.05:614][692]sg.EffectsQuality = "3"
-[2026.12.21-17.37.05:614][692]r.ScreenPercentage = "0"
-[2026.12.21-17.37.05:667][692]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.12.21-17.37.05:667][692]LogWorld: BeginTearingDown for /Game/Playground/Maps/UEDPIE_0_L_Range
-[2026.12.21-17.37.05:671][692]LogCameraSystem: Deactivating gameplay camera 'GameplayCamera'.
-[2026.12.21-17.37.05:671][692]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.05:672][692]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.05:676][692]LogPlayLevel: Display: Shutting down PIE online subsystems
-[2026.12.21-17.37.05:688][692]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.05:718][692]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
-[2026.12.21-17.37.05:719][692]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 2
-[2026.12.21-17.37.05:737][692]LogUObjectHash: Compacting FUObjectHashTables data took   0.93ms
-[2026.12.21-17.37.05:759][693]LogPlayLevel: Display: Destroying online subsystem :Context_3
-[2026.12.21-17.37.08:680][714]LogPython: [pg] auto test finished in 213.1 s, 0 error(s)
-[2026.12.21-17.37.10:761][732]Cmd: QUIT_EDITOR
-[2026.12.21-17.37.10:762][732]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
-[2026.12.21-17.37.10:886][733]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
-[2026.12.21-17.37.11:069][733]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
-[2026.12.21-17.37.11:070][733]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
-[2026.12.21-17.37.11:078][733]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:078][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:112][733]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
-[2026.12.21-17.37.11:113][733]LogStylusInput: Shutting down StylusInput subsystem.
-[2026.12.21-17.37.11:122][733]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
-[2026.12.21-17.37.11:143][733]LogWorld: UWorld::CleanupWorld for World_0, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:143][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:145][733]LogWorld: UWorld::CleanupWorld for World_1, bSessionEnded=true, bCleanupResources=true
-[2026.12.21-17.37.11:145][733]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
-[2026.12.21-17.37.11:151][733]LogRuntimeTelemetry: Recording EnginePreExit events
-[2026.12.21-17.37.11:151][733]LogStudioTelemetry: Ended StudioTelemetry Session
-[2026.12.21-17.37.11:155][733]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={FC29D60A-AF41-5814-0EC8-99A5A1E0C27A}
-[2026.12.21-17.37.11:157][733]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerCoreAudio)...
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Audio Device unregistered from world 'L_Range'.
-[2026.12.21-17.37.11:165][733]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
-[2026.12.21-17.37.11:183][733]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
-[2026.12.21-17.37.11:183][733]LogAudio: Display: Audio Device Manager Shutdown
-[2026.12.21-17.37.11:184][733]LogSlate: Window 'PlaygroundUE - Unreal Editor' being destroyed
-[2026.12.21-17.37.11:235][733]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
-[2026.12.21-17.37.11:238][733]LogExit: Preparing to exit.
-[2026.12.21-17.37.11:308][733]LogUObjectHash: Compacting FUObjectHashTables data took   1.23ms
-[2026.12.21-17.37.11:907][733]LogEditorDataStorage: Deinitializing
-[2026.12.21-17.37.12:233][733]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
-[2026.12.21-17.37.12:279][733]LogExit: Editor shut down
-[2026.12.21-17.37.12:282][733]LogExit: Transaction tracking system shut down
-[2026.12.21-17.37.13:087][733]LogExit: Object subsystem successfully closed.
-[2026.12.21-17.37.13:189][733]LogShaderCompilers: Display: Shaders left to compile 0
-[2026.12.21-17.37.13:340][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
-[2026.12.21-17.37.13:340][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
-[2026.12.21-17.37.13:341][733]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FMoverCVDExtension] ...
-[2026.12.21-17.37.13:345][733]LogMemoryProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LogNetworkingProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LoadingProfiler: Shutdown
-[2026.12.21-17.37.13:345][733]LogTimingProfiler: Shutdown
-[2026.12.21-17.37.14:112][733]LogChaosDD: Chaos Debug Draw Shutdown
-[2026.12.21-17.37.14:390][733]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
-[2026.12.21-17.37.14:413][733]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
-[2026.12.21-17.37.14:413][733]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7BFC29D60A-AF41-5814-0EC8-99A5A1E0C27A%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.6.0-43139311%2B%2B%2BUE5%2BRelease-5.6&UserID=c489d53ffb4603b6f96ace8ab7885793%7C6e40c1712e0947eaba148d25798b7d06%7C36EF84A9-C0A3-5394-AF8A-B788B62B00B1&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[2] status=Processing
-[2026.12.21-17.37.14:493][733]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
-[2026.12.21-17.37.14:493][733]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
-[2026.12.21-17.37.14:494][733]LogPakFile: Destroying PakPlatformFile
-[2026.12.21-17.37.14:534][733]LogExit: Exiting.
-2026-12-21 17:37:14.808 UnrealEditor[69119:7347509] [UE4] Shutdown handler: cleanup.
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.VolumetricFog.GridSizeZ:128]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.MaxPhysicalPages:4096]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectional:-1.5]]
+[2026.12.21-17.43.04:555][535]LogConfig: Set CVar [[r.Shadow.Virtual.ResolutionLodBiasDirectionalMoving:-1.5]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Shadow.Virtual.SMRT.RayCountLocal:8]]
+[2026.12.21-17.43.04:556][535]sg.ShadowQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [GlobalIlluminationQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AOQuality:2]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.DirectLighting.MaxLightsPerTile:8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.DirectLighting.UpdateFactor:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.UpdateFactor:64]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.ProbeSpacing:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.LumenScene.Radiosity.HemisphereProbeResolution:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TraceMeshSDFs.Allow:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.DownsampleFactor:16]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.NumAdaptiveProbes:8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.IrradianceFormat:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.StochasticInterpolation:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.TwoSidedFoliageBackfaceDiffuse:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.ShortRangeAO.BentNormal:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.GridPixelSize:32]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyVolume.TraceFromVolume:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: CVar [[r.RayTracing.Scene.BuildMode:1]] deferred - dummy variable created
+[2026.12.21-17.43.04:556][535]sg.GlobalIlluminationQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [ReflectionQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSR.Quality:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSR.HalfResSceneColor:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.DownsampleFactor:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.MaxRoughnessToTraceForFoliage:0.4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.ScreenProbeGather.MaxRoughnessToEvaluateRoughSpecularForFoliage:0.8]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.NumSamples:5]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.Reflections.ScreenSpaceReconstruction.MinWeight:0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Lumen.TranslucencyReflections.FrontLayer.Allow:1]]
+[2026.12.21-17.43.04:556][535]sg.ReflectionQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [PostProcessQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.MotionBlurQuality:4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AmbientOcclusionMipLevelFactor:0.4]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.AmbientOcclusionRadiusScale:1.0]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.FastBlurThreshold:100]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Upscale.Quality:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.Filter.SizeScale:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Gather.AccumulatorQuality:1        ; higher gathering accumulator quality]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Gather.PostfilterMethod:1          ; Median3x3 postfilering method]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.BackgroundCompositing:2    ; additive background scattering]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.EnableBokehSettings:1      ; bokeh simulation when scattering]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Scatter.MaxSpriteRatio:0.1         ; only a maximum of 10% of scattered bokeh]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Recombine.Quality:1                ; cheap slight out of focus]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.TemporalAAQuality:1                ; more stable temporal accumulation]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Kernel.MaxForegroundRadius:0.025]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DOF.Kernel.MaxBackgroundRadius:0.025]]
+[2026.12.21-17.43.04:556][535]sg.PostProcessQuality = "3"
+[2026.12.21-17.43.04:556][535]LogConfig: Applying CVar settings from Section [EffectsQuality@3] File [Scalability]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.TranslucencyLightingVolumeDim:64]]
+[2026.12.21-17.43.04:556][535]LogConsoleManager: Warning: Setting the console variable 'r.SceneColorFormat' with 'SetByScalability' was ignored as it is lower priority than the previous 'SetByCode'. Value remains '4'
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.DetailMode:3]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSS.SampleSet:2]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSS.Quality:1]]
+[2026.12.21-17.43.04:556][535]LogConfig: Set CVar [[r.SSS.HalfRes:0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SSGI.Quality:3]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.EmitterSpawnRateScale:1.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.ParticleLightQuality:2]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.AerialPerspectiveLUT.SampleCountMaxPerSlice:4]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.FastSkyLUT.SampleCountMax:128.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.SkyAtmosphere.SampleCountMax:128.0]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[fx.Niagara.QualityLevel:3]]
+[2026.12.21-17.43.04:557][535]LogConfig: Set CVar [[r.HeterogeneousVolumes.MaxStepCount:256]]
+[2026.12.21-17.43.04:557][535]sg.EffectsQuality = "3"
+[2026.12.21-17.43.04:557][535]r.ScreenPercentage = "0"
+[2026.12.21-17.43.04:944][536]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.21-17.43.04:945][536]LogWorld: BeginTearingDown for /Game/Playground/Maps/UEDPIE_0_L_Range
+[2026.12.21-17.43.04:962][536]LogCameraSystem: Deactivating gameplay camera 'GameplayCamera'.
+[2026.12.21-17.43.04:965][536]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
+[2026.12.21-17.43.04:972][536]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.04:987][536]LogPlayLevel: Display: Shutting down PIE online subsystems
+[2026.12.21-17.43.05:001][536]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.05:081][536]LogSlate: Updating window title bar state: overlay mode, drag disabled, window buttons hidden, title bar hidden
+[2026.12.21-17.43.05:083][536]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID 2
+[2026.12.21-17.43.05:120][536]LogUObjectHash: Compacting FUObjectHashTables data took   2.12ms
+[2026.12.21-17.43.05:208][537]LogPlayLevel: Display: Destroying online subsystem :Context_1
+[2026.12.21-17.43.07:882][545]LogPython: [pg] auto test finished in 204.6 s, 1 error(s)
+[2026.12.21-17.43.09:910][557]Cmd: QUIT_EDITOR
+[2026.12.21-17.43.09:910][557]LogCore: Engine exit requested (reason: UUnrealEdEngine::CloseEditor())
+[2026.12.21-17.43.09:934][558]LogCore: Engine exit requested (reason: EngineExit() was called; note: exit was already requested)
+[2026.12.21-17.43.09:941][558]LogStaticMesh: Abandoning remaining async distance field tasks for shutdown
+[2026.12.21-17.43.09:942][558]LogStaticMesh: Abandoning remaining async card representation tasks for shutdown
+[2026.12.21-17.43.09:955][558]LogWorld: UWorld::CleanupWorld for L_Range, bSessionEnded=true, bCleanupResources=true
+[2026.12.21-17.43.09:956][558]LogSlate: InvalidateAllWidgets triggered.  All widgets were invalidated
+[2026.12.21-17.43.10:007][558]LogTedsSettings: UTedsSettingsEditorSubsystem::Deinitialize
+[2026.12.21-17.43.10:007][558]LogStylusInput: Shutting down StylusInput subsystem.
+[2026.12.21-17.43.10:028][558]LogLevelSequenceEditor: LevelSequenceEditor subsystem deinitialized.
+[2026.12.21-17.43.10:080][558]LogRuntimeTelemetry: Recording EnginePreExit events
+[2026.12.21-17.43.10:080][558]LogStudioTelemetry: Ended StudioTelemetry Session
+[2026.12.21-17.43.10:086][558]LogAnalyticsSessionSummarySender: Sent summary session report for: AppId=UEEditor.Rocket.Release SessionId={18A91B39-8845-2E29-56C8-4BB2997BF957}
+[2026.12.21-17.43.10:088][558]LogAnalytics: Display: [UEEditor.Rocket.Release] AnalyticsET::EndSession
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Beginning Audio Device Manager Shutdown (Module: AudioMixerCoreAudio)...
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Destroying 1 Remaining Audio Device(s)...
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Audio Device unregistered from world 'L_Range'.
+[2026.12.21-17.43.10:099][558]LogAudio: Display: Shutting down audio device while 1 references to it are still alive. For more information, compile with INSTRUMENT_AUDIODEVICE_HANDLES.
+[2026.12.21-17.43.10:126][558]LogAudioMixer: Deinitializing Audio Bus Subsystem for audio device with ID -1
+[2026.12.21-17.43.10:126][558]LogAudio: Display: Audio Device Manager Shutdown
+[2026.12.21-17.43.10:129][558]LogSlate: Window 'PlaygroundUE - Unreal Editor' being destroyed
+[2026.12.21-17.43.10:212][558]LogSlate: Slate User Destroyed.  User Index 0, Is Virtual User: 0
+[2026.12.21-17.43.10:213][558]LogExit: Preparing to exit.
+[2026.12.21-17.43.10:355][558]LogUObjectHash: Compacting FUObjectHashTables data took   1.71ms
+[2026.12.21-17.43.11:515][558]LogEditorDataStorage: Deinitializing
+[2026.12.21-17.43.11:861][558]LogDemo: Cleaned up 0 splitscreen connections, owner deletion: enabled
+[2026.12.21-17.43.11:931][558]LogExit: Editor shut down
+[2026.12.21-17.43.11:935][558]LogExit: Transaction tracking system shut down
+[2026.12.21-17.43.12:956][558]LogExit: Object subsystem successfully closed.
+[2026.12.21-17.43.12:970][558]LogShaderCompilers: Display: Shaders left to compile 0
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDGenericDebugDrawExtension] ...
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FChaosVDAccelerationStructuresExtension] ...
+[2026.12.21-17.43.13:153][558]LogChaosVDEditor: [UnRegisterExtension] UnRegistering CVD Extension [FMoverCVDExtension] ...
+[2026.12.21-17.43.13:158][558]LogMemoryProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LogNetworkingProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LoadingProfiler: Shutdown
+[2026.12.21-17.43.13:159][558]LogTimingProfiler: Shutdown
+[2026.12.21-17.43.14:012][558]LogChaosDD: Chaos Debug Draw Shutdown
+[2026.12.21-17.43.14:236][558]LogEOSShared: Shutdown EOS_Shutdown Result=[EOS_Success]
+[2026.12.21-17.43.14:269][558]LogHttp: Warning: [FHttpManager::Shutdown] Unbinding delegates for 1 outstanding Http Requests:
+[2026.12.21-17.43.14:269][558]LogHttp: Warning: 	verb=[POST] url=[https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?SessionID=%7B18A91B39-8845-2E29-56C8-4BB2997BF957%7D&AppID=UEEditor.Rocket.Release&AppVersion=5.6.0-43139311%2B%2B%2BUE5%2BRelease-5.6&UserID=c489d53ffb4603b6f96ace8ab7885793%7C6e40c1712e0947eaba148d25798b7d06%7C36EF84A9-C0A3-5394-AF8A-B788B62B00B1&AppEnvironment=datacollector-binary&UploadType=eteventstream] refs=[2] status=Processing
+[2026.12.21-17.43.14:355][558]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetActorFactory id: 0
+[2026.12.21-17.43.14:355][558]LogIris: FNetObjectFactoryRegistry::UnregisterFactory is unregistering factory: None name: NetSubObjectFactory id: 1
+[2026.12.21-17.43.14:356][558]LogPakFile: Destroying PakPlatformFile
+[2026.12.21-17.43.14:407][558]LogExit: Exiting.
+2026-12-21 17:43:14.713 UnrealEditor[69745:7355697] [UE4] Shutdown handler: cleanup.
 Opening shared memory
 Shared memory doesn't exist, checking legacy lock file
 Checking for a '/tmp/UnrealTraceServer.pid' lock file
@@ -177,7 +178,7 @@ Store settings (/Users/afonsoquinaz/UnrealEngine/UnrealTrace/Settings.ini):
  - Sponsored mode: 1
  - Directory: '/Users/afonsoquinaz/UnrealEngine/UnrealTrace/Store/001'
 Watcher enabled on /Users/afonsoquinaz/UnrealEngine/UnrealTrace/Store/001
-Signalling parent 69128
+Signalling parent 69753
 Terminating server, no sponsors or connections active.
 Listening cancelled, closing port...
 Listening cancelled, closing port...

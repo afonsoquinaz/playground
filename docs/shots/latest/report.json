@@ -1,137 +1,143 @@
 {
  "engine": "5.6.0-43139311+++UE5+Release-5.6",
- "started": "2026-12-21 17:33:35",
+ "started": "2026-12-21 17:39:43",
  "steps": [
   [
    0.0,
    "auto_test.py loaded, waiting for the editor to finish starting"
   ],
   [
-   15.07,
+   15.04,
    "editor ready after 15 s"
   ],
   [
-   15.07,
+   15.04,
    "auto_test started (UE 5.6.0-43139311+++UE5+Release-5.6)"
   ],
   [
-   15.07,
+   15.04,
    "build L_Range"
   ],
   [
-   30.94,
+   15.88,
    "build done"
   ],
   [
-   30.94,
+   15.88,
    "waiting for shader compilation and streaming"
   ],
   [
-   31.92,
+   16.75,
    "shaders ready"
   ],
   [
-   31.94,
+   16.76,
    "warm-up 20 s"
   ],
   [
-   52.05,
+   36.81,
    "editor screenshots"
   ],
   [
-   71.45,
+   56.38,
    "start Play"
   ],
   [
-   72.56,
+   56.97,
    "input mode: enhanced_input:object_iterator"
   ],
   [
-   83.79,
-   "move calibration dx=309 dy=0 -> axis (1, 0, 1.0)"
+   68.39,
+   "move calibration dx=285 dy=0 -> axis (1, 0, 1.0)"
   ],
   [
-   85.37,
+   69.97,
    "run start/stop response"
   ],
   [
-   92.05,
+   76.66,
    "run screenshot"
   ],
   [
-   96.37,
+   81.04,
    "sprint"
   ],
   [
-   105.42,
+   90.02,
    "jump in place"
   ],
   [
-   114.37,
+   99.17,
    "crouch"
   ],
   [
-   120.77,
+   105.65,
    "traversal vault_wall: face x=350 far x=385 top z=90"
   ],
   [
-   127.66,
+   112.66,
    "traversal vault_wall: went over (vault/hurdle)"
   ],
   [
-   136.38,
+   121.41,
    "traversal mantle_block: face x=450 far x=570 top z=100"
   ],
   [
-   143.33,
+   128.47,
    "traversal mantle_block: went over (vault/hurdle)"
   ],
   [
-   152.13,
+   137.23,
    "shooting"
   ],
   [
-   156.8,
+   139.34,
+   "ERROR grip fit failed:"
+  ],
+  [
+   145.48,
    "shot paper_7m: 2/2 hits, last paper 7 m  A-zone"
   ],
   [
-   161.27,
+   151.91,
    "shot paper_15m: 2/2 hits, last paper 15 m  A-zone"
   ],
   [
-   163.95,
+   155.45,
    "shot steel_15m: 2/2 hits, last steel 15 m"
   ],
   [
-   168.61,
-   "shot paper_25m: 2/2 hits, last paper 25 m  body"
+   160.82,
+   "shot paper_25m: 2/2 hits, last paper 25 m  A-zone"
   ],
   [
-   171.27,
-   "shot steel_25m: 2/2 hits, last paper 15 m  A-zone"
+   164.59,
+   "shot steel_25m: 1/2 hits, last steel 25 m"
   ],
   [
-   176.77,
+   168.33,
    "render settings sweep"
   ],
   [
-   187.75,
-   "perf as_is: 9.5 fps"
+   179.37,
+   "perf as_is: 9.0 fps"
   ],
   [
-   195.27,
-   "perf vsm_off: 8.9 fps"
+   186.92,
+   "perf vsm_off: 8.0 fps"
   ],
   [
-   202.67,
-   "perf vsm_off_scal_high: 10.2 fps"
+   194.26,
+   "perf vsm_off_scal_high: 8.0 fps"
   ],
   [
-   209.7,
-   "perf vsm_off_scal_high_sp75: 8.6 fps"
+   201.26,
+   "perf vsm_off_scal_high_sp75: 8.0 fps"
   ]
  ],
- "errors": [],
+ "errors": [
+  "grip fit failed:\nTraceback (most recent call last):\n  File \"/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py\", line 641, in shooting_test\n    fit_grip(rng)\n  File \"/Users/afonsoquinaz/Projects/playground/unreal_scripts/auto_test.py\", line 619, in fit_grip\n    (\"x\", hand.rotation.get_forward_vector()), (\"y\", hand.rotation.get_right_vector()), (\"z\", hand.rotation.get_up_vector()))}\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Quat' object has no attribute 'get_forward_vector'\n"
+ ],
  "shots": [
   "01_editor_reference_framing.png",
   "02_editor_block_close.png",
@@ -143,33 +149,34 @@
   "08_pie_crouch.png",
   "09_pie_vault_wall.png",
   "10_pie_mantle_block.png",
-  "11_pie_aim_paper_7m.png",
-  "12_pie_steel_swing.png",
-  "13_pie_holding_pistol.png",
-  "14_pie_spawn_view.png"
+  "11_pie_holding_pistol.png",
+  "12_pie_aim_paper_7m.png",
+  "13_pie_hud.png",
+  "14_pie_steel_swing.png",
+  "15_pie_spawn_view.png"
  ],
  "frame_times": {
   "idle": {
-   "frames": 35,
-   "avg_ms": 105.83,
-   "fps": 9.4,
-   "p50_ms": 116.14,
+   "frames": 34,
+   "avg_ms": 107.72,
+   "fps": 9.3,
+   "p50_ms": 119.45,
    "p95_ms": 125.0,
    "max_ms": 125.0
   },
   "run": {
-   "frames": 41,
-   "avg_ms": 111.8,
-   "fps": 8.9,
-   "p50_ms": 114.66,
+   "frames": 39,
+   "avg_ms": 116.46,
+   "fps": 8.6,
+   "p50_ms": 117.01,
    "p95_ms": 125.0,
    "max_ms": 125.0
   },
   "sprint": {
-   "frames": 27,
-   "avg_ms": 113.68,
-   "fps": 8.8,
-   "p50_ms": 116.48,
+   "frames": 26,
+   "avg_ms": 115.51,
+   "fps": 8.7,
+   "p50_ms": 120.33,
    "p95_ms": 125.0,
    "max_ms": 125.0
   }
@@ -192,12 +199,12 @@
     "orient_rotation_to_movement": false,
     "use_controller_desired_rotation": true
    },
-   "capsule_moves_ms": 123,
+   "capsule_moves_ms": 113,
    "capsule_moves_frame": 0,
-   "capsule_90pct_speed_ms": 672,
-   "feet_move_ms": 123,
+   "capsule_90pct_speed_ms": 595,
+   "feet_move_ms": 113,
    "feet_move_frame": 0,
-   "capsule_stopped_ms": 320,
+   "capsule_stopped_ms": 334,
    "stop_distance_cm": 53
   },
   "sprint": {
@@ -218,13 +225,13 @@
     "use_controller_desired_rotation": true
    },
    "sprint_action_found": true,
-   "capsule_90pct_speed_ms": 1018
+   "capsule_90pct_speed_ms": 1012
   },
   "jump": {
-   "capsule_leaves_ground_ms": 119,
+   "capsule_leaves_ground_ms": 133,
    "capsule_leaves_ground_frame": 0,
-   "body_moves_ms": 119,
-   "jump_height_cm": 75
+   "body_moves_ms": 133,
+   "jump_height_cm": 71
   },
   "crouch": {
    "crouch_action_found": true,
@@ -235,10 +242,10 @@
   "vault_wall": {
    "obstacle_height_cm": 90,
    "obstacle_depth_cm": 35,
-   "jump_pressed_at_distance_cm": 106,
+   "jump_pressed_at_distance_cm": 53,
    "capsule_peak_rise_cm": 90,
    "end": [
-    1332,
+    1282,
     -300,
     0
    ],
@@ -247,10 +254,10 @@
   "mantle_block": {
    "obstacle_height_cm": 100,
    "obstacle_depth_cm": 120,
-   "jump_pressed_at_distance_cm": 97,
+   "jump_pressed_at_distance_cm": 91,
    "capsule_peak_rise_cm": 100,
    "end": [
-    1463,
+    1423,
     375,
     0
    ],
@@ -264,8 +271,8 @@
    "last_hit": "paper 7 m  A-zone",
    "impact": [
     696,
-    3,
-    125
+    4,
+    123
    ]
   },
   "paper_15m": {
@@ -274,8 +281,8 @@
    "last_hit": "paper 15 m  A-zone",
    "impact": [
     1496,
-    -148,
-    127
+    -143,
+    129
    ]
   },
   "steel_15m": {
@@ -284,28 +291,28 @@
    "last_hit": "steel 15 m",
    "impact": [
     1497,
-    245,
-    123
+    256,
+    122
    ]
   },
   "paper_25m": {
    "fired": 2,
    "hits": 2,
-   "last_hit": "paper 25 m  body",
+   "last_hit": "paper 25 m  A-zone",
    "impact": [
     2496,
-    114,
-    132
+    93,
+    135
    ]
   },
   "steel_25m": {
    "fired": 2,
-   "hits": 2,
-   "last_hit": "paper 15 m  A-zone",
+   "hits": 1,
+   "last_hit": "steel 25 m",
    "impact": [
-    1496,
-    -150,
-    126
+    2495,
+    -300,
+    112
    ]
   },
   "ammo_left": 4,
@@ -315,37 +322,37 @@
  "perf_sweep": [
   {
    "profile": "as_is",
-   "frames": 35,
-   "avg_ms": 105.23,
-   "fps": 9.5,
-   "p50_ms": 114.39,
+   "frames": 28,
+   "avg_ms": 110.81,
+   "fps": 9.0,
+   "p50_ms": 125.0,
    "p95_ms": 125.0,
    "max_ms": 125.0
   },
   {
    "profile": "vsm_off",
-   "frames": 36,
-   "avg_ms": 111.85,
-   "fps": 8.9,
-   "p50_ms": 114.71,
+   "frames": 12,
+   "avg_ms": 125.0,
+   "fps": 8.0,
+   "p50_ms": 125.0,
    "p95_ms": 125.0,
    "max_ms": 125.0
   },
   {
    "profile": "vsm_off_scal_high",
-   "frames": 41,
-   "avg_ms": 97.83,
-   "fps": 10.2,
-   "p50_ms": 96.94,
-   "p95_ms": 112.68,
+   "frames": 12,
+   "avg_ms": 125.0,
+   "fps": 8.0,
+   "p50_ms": 125.0,
+   "p95_ms": 125.0,
    "max_ms": 125.0
   },
   {
    "profile": "vsm_off_scal_high_sp75",
-   "frames": 33,
-   "avg_ms": 116.47,
-   "fps": 8.6,
-   "p50_ms": 121.32,
+   "frames": 12,
+   "avg_ms": 125.0,
+   "fps": 8.0,
+   "p50_ms": 125.0,
    "p95_ms": 125.0,
    "max_ms": 125.0
   }
@@ -396,7 +403,7 @@
    },
    "bp_properties_found": {
     "Gait": "<E_Gait.RUN: 1>",
-    "CharacterInputState": "<Struct 'CharacterInputState' (0x7124805fb9) {}>"
+    "CharacterInputState": "<Struct 'CharacterInputState' (0x713a412a39) {}>"
    },
    "components": {
     "CollisionCylinder": "CapsuleComponent",
@@ -424,7 +431,7 @@
    ]
   },
   "move_calibration": {
-   "dx": 309,
+   "dx": 285,
    "dy": 0,
    "map": [
     1,
@@ -454,77 +461,7 @@
  "trace": [
   [
    "run",
-   87.539,
-   -492,
-   -1500,
-   88,
-   99,
-   0,
-   false
-  ],
-  [
-   "run",
-   88.187,
-   -260,
-   -1500,
-   88,
-   500,
-   0,
-   false
-  ],
-  [
-   "run",
-   88.913,
-   103,
-   -1500,
-   88,
-   500,
-   0,
-   false
-  ],
-  [
-   "run",
-   89.595,
-   444,
-   -1500,
-   88,
-   500,
-   0,
-   false
-  ],
-  [
-   "run",
-   90.268,
-   673,
-   -1500,
-   88,
-   0,
-   0,
-   false
-  ],
-  [
-   "run",
-   90.974,
-   673,
-   -1500,
-   88,
-   0,
-   0,
-   false
-  ],
-  [
-   "run",
-   91.609,
-   673,
-   -1500,
-   88,
-   0,
-   0,
-   false
-  ],
-  [
-   "sprint",
-   98.515,
+   72.148,
    -493,
    -1500,
    88,
@@ -533,109 +470,179 @@
    false
   ],
   [
+   "run",
+   72.913,
+   -208,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   73.639,
+   157,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   74.339,
+   506,
+   -1500,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "run",
+   75.072,
+   693,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   75.744,
+   693,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "run",
+   76.435,
+   693,
+   -1500,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
    "sprint",
-   99.188,
+   83.199,
+   -495,
+   -1500,
+   88,
+   72,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   83.873,
+   -260,
+   -1500,
+   88,
+   561,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   84.605,
+   232,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   85.308,
+   725,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "sprint",
+   86.038,
+   1236,
+   -1500,
+   88,
+   700,
+   0,
+   false
+  ],
+  [
+   "jump",
+   92.677,
+   -500,
+   -1800,
+   145,
+   0,
+   373,
+   true
+  ],
+  [
+   "jump",
+   93.042,
+   -500,
+   -1800,
+   216,
+   0,
+   11,
+   true
+  ],
+  [
+   "jump",
+   93.443,
+   -500,
+   -1800,
+   141,
+   0,
+   -382,
+   true
+  ],
+  [
+   "jump",
+   94.309,
+   -500,
+   -1800,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   107.795,
+   -340,
+   -300,
+   88,
+   109,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   108.14,
    -249,
-   -1500,
-   88,
-   571,
-   0,
-   false
-  ],
-  [
-   "sprint",
-   99.889,
-   226,
-   -1500,
-   88,
-   700,
-   0,
-   false
-  ],
-  [
-   "sprint",
-   100.573,
-   704,
-   -1500,
-   88,
-   700,
-   0,
-   false
-  ],
-  [
-   "sprint",
-   101.274,
-   1195,
-   -1500,
-   88,
-   700,
-   0,
-   false
-  ],
-  [
-   "jump",
-   108.134,
-   -500,
-   -1800,
-   139,
-   0,
-   387,
-   true
-  ],
-  [
-   "jump",
-   108.471,
-   -500,
-   -1800,
-   214,
-   0,
-   53,
-   true
-  ],
-  [
-   "jump",
-   108.82,
-   -500,
-   -1800,
-   173,
-   0,
-   -289,
-   true
-  ],
-  [
-   "jump",
-   109.151,
-   -500,
-   -1800,
-   88,
-   0,
-   0,
-   false
-  ],
-  [
-   "vault_wall",
-   122.917,
-   -343,
    -300,
    88,
-   91,
+   385,
    0,
    false
   ],
   [
    "vault_wall",
-   123.246,
-   -264,
-   -300,
-   88,
-   354,
-   0,
-   false
-  ],
-  [
-   "vault_wall",
-   123.574,
-   -110,
+   108.487,
+   -81,
    -300,
    88,
    500,
@@ -644,8 +651,8 @@
   ],
   [
    "vault_wall",
-   123.953,
-   80,
+   108.864,
+   107,
    -300,
    88,
    500,
@@ -654,8 +661,8 @@
   ],
   [
    "vault_wall",
-   124.286,
-   244,
+   109.248,
+   297,
    -300,
    88,
    500,
@@ -664,18 +671,18 @@
   ],
   [
    "vault_wall",
-   124.64,
-   368,
+   109.635,
+   382,
    -300,
    178,
-   451,
-   13,
+   493,
+   -4,
    false
   ],
   [
    "vault_wall",
-   125.021,
-   557,
+   110.011,
+   571,
    -300,
    88,
    500,
@@ -684,8 +691,8 @@
   ],
   [
    "vault_wall",
-   125.569,
-   806,
+   110.65,
+   834,
    -300,
    88,
    500,
@@ -694,8 +701,8 @@
   ],
   [
    "vault_wall",
-   125.701,
-   873,
+   110.819,
+   919,
    -300,
    88,
    500,
@@ -704,8 +711,8 @@
   ],
   [
    "vault_wall",
-   126.059,
-   1052,
+   111.207,
+   1113,
    -300,
    88,
    500,
@@ -714,28 +721,18 @@
   ],
   [
    "vault_wall",
-   126.401,
-   1223,
+   111.551,
+   1268,
    -300,
    88,
-   500,
+   281,
    0,
    false
   ],
   [
    "vault_wall",
-   126.734,
-   1332,
-   -300,
-   88,
-   62,
-   0,
-   false
-  ],
-  [
-   "vault_wall",
-   127.06,
-   1332,
+   111.932,
+   1282,
    -300,
    88,
    0,
@@ -744,8 +741,18 @@
   ],
   [
    "vault_wall",
-   127.427,
-   1332,
+   112.286,
+   1282,
+   -300,
+   88,
+   0,
+   0,
+   false
+  ],
+  [
+   "vault_wall",
+   112.656,
+   1282,
    -300,
    88,
    0,
@@ -754,38 +761,28 @@
   ],
   [
    "mantle_block",
-   138.511,
-   -242,
+   123.635,
+   -239,
    375,
    88,
-   99,
+   115,
    0,
    false
   ],
   [
    "mantle_block",
-   138.852,
-   -156,
+   123.976,
+   -148,
    375,
    88,
-   372,
+   388,
    0,
    false
   ],
   [
    "mantle_block",
-   139.658,
-   19,
-   375,
-   88,
-   500,
-   0,
-   false
-  ],
-  [
-   "mantle_block",
-   139.68,
-   227,
+   124.669,
+   156,
    375,
    88,
    500,
@@ -794,8 +791,8 @@
   ],
   [
    "mantle_block",
-   139.933,
-   353,
+   124.694,
+   170,
    375,
    88,
    500,
@@ -804,38 +801,48 @@
   ],
   [
    "mantle_block",
-   140.269,
-   443,
+   125.074,
+   359,
+   375,
+   88,
+   500,
+   0,
+   false
+  ],
+  [
+   "mantle_block",
+   125.468,
+   420,
+   375,
+   188,
+   315,
+   513,
+   false
+  ],
+  [
+   "mantle_block",
+   125.815,
+   593,
    375,
    188,
    500,
    0,
-   false
-  ],
-  [
-   "mantle_block",
-   140.618,
-   617,
-   375,
-   186,
-   500,
-   -73,
    true
   ],
   [
    "mantle_block",
-   140.973,
-   795,
+   126.137,
+   753,
    375,
-   98,
+   138,
    500,
-   -421,
+   -315,
    true
   ],
   [
    "mantle_block",
-   141.298,
-   958,
+   126.511,
+   941,
    375,
    88,
    500,
@@ -844,8 +851,8 @@
   ],
   [
    "mantle_block",
-   141.665,
-   1140,
+   126.886,
+   1128,
    375,
    88,
    500,
@@ -854,8 +861,8 @@
   ],
   [
    "mantle_block",
-   141.984,
-   1300,
+   127.257,
+   1314,
    375,
    88,
    500,
@@ -864,28 +871,18 @@
   ],
   [
    "mantle_block",
-   142.318,
-   1450,
+   127.602,
+   1423,
    375,
    88,
-   275,
+   36,
    0,
    false
   ],
   [
    "mantle_block",
-   142.669,
-   1463,
-   375,
-   88,
-   0,
-   0,
-   false
-  ],
-  [
-   "mantle_block",
-   142.987,
-   1463,
+   127.953,
+   1423,
    375,
    88,
    0,
@@ -894,8 +891,8 @@
   ],
   [
    "mantle_block",
-   143.325,
-   1463,
+   128.344,
+   1423,
    375,
    88,
    0,
@@ -903,5 +900,5 @@
    false
   ]
  ],
- "duration_s": 213.1
+ "duration_s": 204.6
 }
