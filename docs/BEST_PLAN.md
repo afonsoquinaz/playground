@@ -87,9 +87,27 @@ Input must be measured in a packaged build; the old response times (113 to 337 m
 
 ## (f) Speed on an M1
 
-Goal: 60 pictures a second in a packaged build at 1600 x 900, never under 30. In the order of expected gain, all measured by the new test:
-Lumen off (done in the new level), one captured sky instead of a new one each frame (done), TAA instead of TSR,
-75 % resolution, shadows at quality 2 (70 m and 3 steps are set). Soldier textures at 2K at most.
+Target: 60 pictures a second in the packaged app at 1600 x 900, with the slowest 5 % under 20 ms. The editor is not judged: it draws its own windows
+as well. `tools/pg2_speed.sh` packages the game, measures each cut alone and then adds them, best gain for the least visible
+loss first, until the target is met. It reports whether the game code, the preparation of the picture or the graphics chip is the slow one.
+
+Expected order, to be replaced by the measured one:
+
+| Cut | Seen by a player | State |
+|---|---|---|
+| Packaged app instead of the editor | no | measured by the new script |
+| Lumen off | hardly, in this scene | already off in the new level; its cost is measured on the old one |
+| One captured sky instead of a new one each frame, no fog | no | done in the new level |
+| 75 % resolution, scaled up by TSR | a little | measured |
+| TAA instead of TSR (TSR is said to be slow on Apple chips; no M1 numbers found) | a little | measured |
+| Shadows: 2 steps at 1024 instead of 3 | a little | measured |
+| Distance field shade, contact shadows, motion blur | hardly | measured |
+| Corner shade, bloom | a little | measured |
+| 67, 60, 50 % resolution | clearly | only if the rest is not enough, and only if the graphics chip is the slow one |
+
+If the game code turns out to be the slow one, none of these help. Then the work is in the sample's animation search and in how often
+hidden bodies are updated, and the aiming body adds to it. **Measure again after the arms and after the soldier**: today's numbers have neither.
+Virtual shadow maps and Nanite are not in the list because an M1 does not run them.
 
 **The crash when quitting** cannot be judged without its report. Two known Metal faults of 5.6 were fixed in
 [5.6.1](https://forums.unrealengine.com/t/5-6-1-hotfix-released/2639316) and [5.7.1](https://forums.unrealengine.com/t/5-7-1-hotfix-released/2681235);

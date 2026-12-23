@@ -24,7 +24,14 @@ cd ~/Projects/playground && ./tools/pg2_get_pistol_anims.sh; ./tools/pg2.sh test
 
 Send Claude: the last line of each step. The pictures and the report go to the branch by themselves (`docs/shots/range2`).
 
-**4. The soldier**, in a browser, whenever convenient: open the [Survivalist page](https://www.fab.com/listings/e1889c29-c104-4623-8239-4e11f8993215),
+**4. Speed**, when step 3 worked. Packages the game (the first time can take an hour), then starts it about 20 times for 15 to 25 minutes.
+Plug the Mac in, close other programs, and leave the game window in front.
+
+```
+cd ~/Projects/playground && ./tools/pg2_speed.sh
+```
+
+**5. The soldier**, in a browser, whenever convenient: open the [Survivalist page](https://www.fab.com/listings/e1889c29-c104-4623-8239-4e11f8993215),
 sign in with the Epic account, choose **Personal** (free), add to library. In Unreal: Window > Fab > My Library > Survivalist > Add to Project (version 5.4).
 
 To play the new range by hand: `./tools/pg2.sh look`. (The test rebuilds it each time, so do not edit L_Range2 by hand.) The old level is still there: `./tools/pg.sh open`.
