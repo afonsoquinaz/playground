@@ -1,0 +1,83 @@
+{
+ "_note": "Made by tools/pg2_tonemap.py from the reference picture. Scene colours at exposure 1.",
+ "sky_top": [
+  0.3173,
+  0.5398,
+  1.2075
+ ],
+ "sky_mid": [
+  0.4532,
+  0.7608,
+  1.5702
+ ],
+ "sky_horizon": [
+  0.7852,
+  0.9995,
+  1.3871
+ ],
+ "sky_sunside": [
+  1.3709,
+  1.5904,
+  1.9545
+ ],
+ "ridge": [
+  0.5154,
+  0.6105,
+  0.8679
+ ],
+ "ground_far": [
+  0.3625,
+  0.3307,
+  0.3307
+ ],
+ "ground_albedo": [
+  0.33,
+  0.315,
+  0.305
+ ],
+ "sun_pitch": -35.0,
+ "sun_yaw": 105.0,
+ "sun_lux": 4.249,
+ "sun_color": [
+  1.0,
+  0.827,
+  0.691
+ ],
+ "skylight_intensity": 0.753,
+ "skylight_color": [
+  1.0,
+  0.66,
+  0.353
+ ],
+ "sun_glow": 0.45,
+ "ground_haze_max": 0.22,
+ "ground_haze_m": 900,
+ "ground_radiance": [
+  0.3306,
+  0.2816,
+  0.2536
+ ],
+ "exposure_bias": 0.0,
+ "targets_srgb": {
+  "sky_mid": [
+   194,
+   211,
+   233
+  ],
+  "sky_horizon": [
+   214,
+   221,
+   230
+  ],
+  "ground_near": [
+   163,
+   152,
+   145
+  ],
+  "ground_shadow": [
+   62,
+   65,
+   71
+  ]
+ }
+}

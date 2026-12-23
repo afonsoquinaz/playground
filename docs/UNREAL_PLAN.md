@@ -36,6 +36,9 @@ animations + vault a box" from day one; we customise instead of building from sc
 5. **Polish:** camera spring-arm lag, aim offsets, footstep notifies per physical material, HUD
    (crosshair, ammo), screenshots of each milestone to `docs/shots/`.
 
+## Now
+- Review: `docs/REVIEW.md`. Plan: `docs/BEST_PLAN.md`. Steps on the Mac: `docs/MAC_ROUTINE.md`.
+
 ## Workflow on the Mac (M1, UE 5.6, Blueprint-only)
 - `./tools/pg.sh open`: pull, open the editor on `L_Range` (rebuilt by `unreal_scripts/build_range.py`), play.
 - `./tools/pg.sh test`: pull, build, then `unreal_scripts/auto_test.py` plays by itself through
