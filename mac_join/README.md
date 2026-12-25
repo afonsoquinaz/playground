@@ -22,5 +22,8 @@ Not compiled, not tested. Written without seeing the weapon code, so names there
 7. The test finds the weapon by the component names `PG_Pistol` and `PG_MuzzleFlash`, reads bones from the character's own mesh, and so must
    read them from `PG_Body` once that exists (`G.mesh` in `unreal_scripts/pg2_look_test.py` already prefers it).
 
+Check before the first build: `MM_Pistol_Reload` must not be additive (`IsValidAdditive()`); if it is, the arms break during the reload.
+If the soldier hangs on the old body as a separate actor and not as a mesh, `TakeOver` does not see it and both bodies show.
+
 What to doubt first if it looks wrong: the pose needs the sample's skeleton to accept Epic's template skeleton
 (`compatible_pistol_poses` in `pg2_look.py`); the soldier's converter must read its parent mesh (moved from the old body to the new one in `TakeOver`).

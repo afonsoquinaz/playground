@@ -106,7 +106,7 @@ def size_of(t):
 DEFAULT = {
     "static_materials": lambda: [Thing("StaticMaterial", material_slot_name=n) for n in ("Sky", "HillsNear", "HillsFar")],
     "camera_component": lambda: Thing("CameraComponent"), "settings": lambda: Thing("PostProcessSettings"),
-    "imported_object_paths": lambda: [], "intensity": lambda: 0.0,
+    "nanite_settings": lambda: Thing("MeshNaniteSettings"), "imported_object_paths": lambda: [], "intensity": lambda: 0.0,
     "mesh": lambda: Thing("SkeletalMeshComponent"), "audio_component": lambda: Thing("AudioComponent"),
     "compatible_skeletons": lambda: [], "skeleton": lambda: Thing("Skeleton"),
 }
@@ -174,6 +174,7 @@ def make_module(tmp, game):
             "LevelEditorSubsystem": dict(load_level=lambda p: True, save_current_level=lambda: True,
                 new_level_from_template=lambda n, o: bool(ASSETS.add(n)) or True,
                 editor_request_begin_play=lambda: game.update(on=True), editor_request_end_play=lambda: game.update(on=False)),
+            "StaticMeshEditorSubsystem": dict(set_nanite_settings=lambda m, n: None),
             "UnrealEditorSubsystem": dict(get_game_world=lambda: Thing("World") if game["on"] else None)}
 
     def actor(c, v):

@@ -18,7 +18,7 @@ say() { printf '\n[pg2] %s\n' "$*"; }
 die() { printf '\n[pg2] STOPPED: %s\n' "$*"; exit 1; }
 [ -f "$PROJECT" ] || die "project not found: $PROJECT"
 [ -x "$UE" ] || die "Unreal Editor not found: $UE"
-pgrep -f "UnrealEditor.*PlaygroundUE.uproject" >/dev/null && die "the editor is open with this project: quit it (Cmd+Q) and run this again"
+pgrep -f "UnrealEditor.app/Contents/MacOS/UnrealEditor" >/dev/null && die "Unreal is open: quit it (Cmd+Q) and run this again"
 cd "$REPO" || exit 1
 mkdir -p "$SAVED"
 export UE_PYTHONPATH="$REPO/unreal_scripts/startup" PG_START_DELAY=15
@@ -43,18 +43,21 @@ touch "$SAVED/pg2_started"
 say "hands off the Mac (mouse too: a click fires the gun) until this ends, about 10 minutes"
 PG_RUN_SCRIPT="$REPO/unreal_scripts/pg2_look_test.py" "$UE" "$PROJECT" "$KEEP" "$KEEP2" -stdout -FullStdOutLogOutput >"$RUN_LOG" 2>&1 &
 PID=$!
+trap 'say "stopped by you: closing Unreal"; kill "$PID" 2>/dev/null; sleep 5; kill -9 "$PID" 2>/dev/null; exit 130' INT
+end_it() { say "$1: closing Unreal"; kill "$PID" 2>/dev/null; for _ in 1 2 3 4 5 6; do sleep 5; kill -0 "$PID" 2>/dev/null || return; done; kill -9 "$PID" 2>/dev/null; }
 while kill -0 "$PID" 2>/dev/null; do
-  sleep 5; NOW=$(date +%s)
+  sleep "${PG2_POLL:-5}"; NOW=$(date +%s)
   [ "$OUT/DONE" -nt "$SAVED/pg2_started" ] && [ "$DONE_AT" = 0 ] && DONE_AT=$NOW
-  if [ "$DONE_AT" != 0 ] && [ $(( NOW - DONE_AT )) -gt 90 ]; then say "test done, editor did not quit: closing it"; kill "$PID"; sleep 10; fi
-  if [ $(( NOW - START )) -gt "$LIMIT" ]; then say "time limit reached: closing the editor"; kill "$PID"; sleep 10; fi
+  if [ "$DONE_AT" != 0 ] && [ $(( NOW - DONE_AT )) -gt 90 ]; then end_it "test done, but Unreal did not quit"; break; fi
+  if [ $(( NOW - START )) -gt "$LIMIT" ]; then end_it "time limit reached"; break; fi
 done
-wait "$PID"; CODE=$?
+wait "$PID" 2>/dev/null; CODE=$?
+trap - INT
 
 # The repository is public: take the home folder and the user name out of every text file.
-clean() { LC_ALL=C sed -e "s#$HOME#~#g" -e "s#$(id -un)#user#g"; }
+clean() { LC_ALL=C grep -avE 'Log(Init|Online[A-Za-z]*|EOS[A-Za-z]*|Http|Analytics[A-Za-z]*|StudioTelemetry|CsvProfiler):|ComputerName|UserName|LoginId|MachineId|AccountId|DeviceId|SessionId|SessionID' | LC_ALL=C sed -e "s#$HOME#~#g" -e "s#$(id -un)#user#g"; }
 mkdir -p "$RESULTS"
-rm -f "${RESULTS:?}"/*.jpg "${RESULTS:?}"/report.md "${RESULTS:?}"/report.json "${RESULTS:?}"/log.txt
+rm -f "${RESULTS:?}"/*.jpg "${RESULTS:?}"/report.md "${RESULTS:?}"/report.json "${RESULTS:?}"/log.txt "${RESULTS:?}"/index.html
 if [ "$OUT/progress.txt" -nt "$SAVED/pg2_started" ]; then
   for f in "$OUT"/shots/*.png; do
     [ -f "$f" ] && sips -s format jpeg -s formatOptions 85 -Z 1600 "$f" --out "$RESULTS/$(basename "${f%.png}").jpg" >/dev/null
@@ -66,14 +69,12 @@ fi
   echo "--- messages"; grep -E "\[pg2?\]|LogPython: (Error|Warning)|Traceback|Fatal|Assertion|rror:.*(PG2|Material)" "$RUN_LOG" | tail -n 300
   echo "--- end of the log"; tail -n 60 "$RUN_LOG"; } | clean >"$RESULTS/log.txt"
 cat "$RESULTS/report.md"
-
-git add docs/shots/range2
-[ -f unreal_scripts/pg2_exposure.json ] && git add unreal_scripts/pg2_exposure.json
-if git commit -q -m "Range look test $(date '+%Y-%m-%d %H:%M')"; then say "saved"; else say "nothing new to save"; fi
-BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-# Never publish a branch that Afonso chose not to send in the save step.
-if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-  say "saved here, NOT sent: branch $BRANCH was never sent. Tell Claude; the pictures are in docs/shots/range2"
-elif git push -q origin "HEAD:$BRANCH"; then say "sent to branch $BRANCH"; else say "saved here but NOT sent (git push failed)"; fi
+# One page with every picture under its name, for looking at.
+{ echo '<!doctype html><meta charset="utf-8"><title>Range test</title><style>body{font:16px sans-serif;margin:24px;background:#eee}figure{display:inline-block;width:47%;margin:1%}img{width:100%}pre{white-space:pre-wrap;background:#fff;padding:16px}</style><pre>'
+  sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' "$RESULTS/report.md"; echo '</pre>'
+  for f in "$RESULTS"/*.jpg; do [ -f "$f" ] && n="$(basename "$f")" && echo "<figure><img src=\"$n\"><figcaption>${n%.jpg}</figcaption></figure>"; done; } >"$RESULTS/index.html"
+./tools/pg2_send.sh "Range look test $(date '+%Y-%m-%d %H:%M')" docs/shots/range2 unreal_scripts/pg2_exposure.json
+command -v open >/dev/null && [ -t 1 ] && open "$RESULTS/index.html"
+[ "$OUT/DONE" -nt "$SAVED/pg2_started" ]
 }
 main "$@"; exit $?

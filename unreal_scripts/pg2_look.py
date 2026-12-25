@@ -125,6 +125,14 @@ def static_mesh(name):
     m = find()
     if not m:
         raise RuntimeError(f"[pg2] could not import {src}")
+    # An M1 has no Nanite and would draw its simplified stand-in: no chipped edges, perhaps no hills.
+    try:
+        n = m.get_editor_property("nanite_settings")
+        n.set_editor_property("enabled", False)
+        unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).set_nanite_settings(m, n)
+        log(f"{name}: {m.get_num_triangles(0)} triangles")
+    except Exception as exc:
+        problem(f"{name}: could not turn Nanite off ({exc})")
     eal.set_metadata_tag(m, "pg2", stamp)
     eal.save_directory(dest, only_if_is_dirty=False, recursive=True)
     return m

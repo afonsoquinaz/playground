@@ -23,9 +23,11 @@ APP, OUT = sys.argv[1], sys.argv[2]
 FRAMES = int(os.environ.get("PG2_FRAMES", "1200"))
 LIMIT_S = float(os.environ.get("PG2_RUN_LIMIT_S", "180"))
 TARGET_MS, TARGET_SLOW_MS = 15.5, 20.0      # 60 a second needs 16.7; a little air, and few late pictures
-SEARCH = [APP.split(".app/")[0] + ".app" if ".app/" in APP else os.path.dirname(APP)] + [os.path.expanduser(p) for p in (
-    "~/Library/Application Support/Epic", "~/Library/Containers", "~/Library/Logs", "~/Library/Preferences",
-    "~/Documents")] + [p for p in os.environ.get("PG2_SEARCH", "").split(":") if p]
+HOME = os.path.expanduser("~")
+# Only folders named after the project: walking through others makes macOS ask for permission on top of the game.
+SEARCH = [APP.split(".app/")[0] + ".app" if ".app/" in APP else os.path.dirname(APP)] + [
+    p for base in ("Library/Application Support/Epic", "Library/Application Support", "Library/Logs", "Library/Preferences")
+    for p in [os.path.join(HOME, base, "PlaygroundUE")]] + [p for p in os.environ.get("PG2_SEARCH", "").split(":") if p]
 NEW, OLD = "/Game/Playground/Maps/L_Range2", "/Game/Playground/Maps/L_Range"
 BASE = {"r.VSync": 0, "t.MaxFPS": 0, "r.ScreenPercentage": 100, "r.AntiAliasingMethod": 4}
 # name, settings, how much a person sees of it (1 hardly, 2 a little, 3 clearly)

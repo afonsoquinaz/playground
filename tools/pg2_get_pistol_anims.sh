@@ -12,5 +12,6 @@ MANNEQUINS="${FOUND%/Anims/*}"
 echo "[anims] from: $MANNEQUINS ($(du -sh "$MANNEQUINS" | cut -f1))"
 mkdir -p PlaygroundUE/Content/Characters/Mannequins
 rsync -a --ignore-existing "$MANNEQUINS/" PlaygroundUE/Content/Characters/Mannequins/
-find PlaygroundUE/Content/Characters/Mannequins/Anims/Pistol -name '*.uasset' | sed 's#.*/##' | sort | tr '\n' ' '
-echo; echo "[anims] done"
+N="$(ls PlaygroundUE/Content/Characters/Mannequins/Anims/Pistol/*.uasset 2>/dev/null | wc -l | tr -d ' ' || true)"
+[ "$N" -gt 0 ] || { echo "[anims] STOPPED: the copy has no pistol poses"; exit 1; }
+echo "[anims] done: $N pistol files"

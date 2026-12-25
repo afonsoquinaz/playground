@@ -7,7 +7,7 @@ The new files avoid it; Unreal's binary files stay on the Mac. No purchase is ne
 
 ## The order
 
-1. Save the work on the Mac, join, run the new range test (`docs/MAC_ROUTINE.md`).
+1. Save the work on the Mac, join and run the new range test in one go (`docs/MAC_ROUTINE.md`).
 2. Arms, hands, recoil, reload (b), and the gun flash.
 3. The soldier (a). After the arms, because he copies their movement.
 4. Sounds (c), camera (e), speed in a packaged build (f).
